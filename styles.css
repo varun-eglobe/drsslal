@@ -3546,6 +3546,21 @@ html[data-mode="preview"] .dossier-page.is-active {
    Responsive Mobile & Tablet Breakpoints
    ========================================================================== */
 
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #btn-overview-print,
+  #btn-print {
+    display: none;
+  }
+
+  #btn-open-preview span {
+    display: none;
+  }
+
+  #btn-open-preview {
+    padding: 0.48rem 0.65rem;
+  }
+}
+
 @media (max-width: 760px) {
   .overview-bar__brand span {
     display: none;
