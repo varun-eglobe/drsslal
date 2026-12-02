@@ -3168,12 +3168,12 @@ html[data-mode="preview"] .dossier-page.is-active {
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--gold);
-  margin-bottom: 0.85cqw;
+  margin-bottom: 1.1cqw;
 }
 
 .p12-contact p {
   font-size: 1.62cqw;
-  line-height: 1.6;
+  line-height: 2.05;
   color: var(--ink-soft);
 }
 
