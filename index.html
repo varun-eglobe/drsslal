@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. S.S. Lal — Digital Dossier</title>
+  <meta name="description"
+    content="Editorial Digital Dossier of Prof. Dr. S.S. Lal — MBBS, PhD, MBA, MPH, PGDM, PGDHRM. Global Public Health Leader & Senior Consultant.">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Magazine Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Set view mode before first paint to prevent layout flash (scroll vs preview) */
+    document.documentElement.dataset.mode =
+      new URLSearchParams(window.location.search).get('view') === 'preview' ? 'preview' : 'scroll';
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#dossier-stage">Skip to dossier content</a>
+
+  <div class="dossier-app" id="dossier-app">
+    <!-- Top Editorial Bar (visible in 2-up Scroll View only) -->
+    <header class="overview-bar" aria-label="Dossier overview controls">
+      <div class="overview-bar__brand">
+        <strong>DR. S.S. LAL</strong>
+        <span>DIGITAL DOSSIER</span>
+      </div>
+
+      <div class="overview-bar__actions">
+        <a class="overview-btn overview-btn--primary" id="btn-open-preview" href="index.html?view=preview#page-1">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M1.8 10s3.2-5.5 8.2-5.5S18.2 10 18.2 10s-3.2 5.5-8.2 5.5S1.8 10 1.8 10Z" />
+            <circle cx="10" cy="10" r="2.4" />
+          </svg>
+          <span>Preview</span>
+        </a>
+
+        <button type="button" class="overview-btn" id="btn-overview-print" title="Print / Export A4 PDF">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 7V3.5h10V7" />
+            <rect x="3" y="7" width="14" height="7" rx="1.5" />
+            <path d="M5.5 12h9v4.5h-9z" />
+          </svg>
+          <span>Export PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dossier-stage" id="dossier-stage" aria-label="Dr. S.S. Lal Digital Dossier">
+      <div class="dossier-book" id="dossier-book">
+
+        <!-- ============================================================
+             PAGE 01 — COVER (Matte Charcoal Signature Cover)
+             ============================================================ -->
+        <article class="dossier-page dossier-page--cover is-active" id="page-1" data-page="1"
+          data-title="Cover — Dr. S.S. Lal" aria-label="Page 1: Dossier Cover">
+          <div class="cover-surface" aria-hidden="true"></div>
+          <div class="cover-world" aria-hidden="true"></div>
+          <div class="cover-frame" aria-hidden="true"></div>
+          <div class="cover-stamp" aria-hidden="true">DOSSIER</div>
+
+          <figure class="cover-portrait" aria-hidden="true">
+            <img src="assets/dr-ss-lal-portrait.webp" alt="Portrait of Dr. S.S. Lal" width="785" height="1279"
+              decoding="async" fetchpriority="high">
+          </figure>
+
+          <div class="cover-content">
+            <header class="cover-header">
+              <p class="cover-prefix">Dr.</p>
+              <h1 class="cover-name">
+                <span class="cover-name__line">S.S.</span>
+                <span class="cover-name__line">LAL</span>
+              </h1>
+              <div class="cover-header__rule" aria-hidden="true"></div>
+            </header>
+
+            <ul class="cover-domains" aria-label="Areas of expertise">
+              <li style="--i: 0">PUBLIC HEALTH</li>
+              <li style="--i: 1">GLOBAL HEALTH LEADERSHIP</li>
+              <li style="--i: 2">HEALTH POLICY &amp; ADVOCACY</li>
+              <li style="--i: 3">INFECTIOUS DISEASE CONTROL</li>
+              <li style="--i: 4">TUBERCULOSIS PROGRAMMES</li>
+              <li style="--i: 5">HIV/AIDS PREVENTION &amp; CONTROL</li>
+              <li style="--i: 6">MALARIA CONTROL INITIATIVES</li>
+              <li style="--i: 7">ANTIMICROBIAL RESISTANCE</li>
+              <li style="--i: 8">DIGITAL HEALTH INNOVATION</li>
+              <li class="cover-domains__more" style="--i: 9" aria-hidden="true">
+                <span>.</span><span>.</span><span>.</span><span>.</span>
+              </li>
+            </ul>
+
+            <footer class="cover-footer">
+              <p class="cover-tagline">
+                <span>It&rsquo;s Just</span>
+                <span>Half Of Me</span>
+              </p>
+
+              <button type="button" class="cover-cta" id="btn-start-rounds"
+                aria-label="Let's Take The Rounds — open page 2">
+                <span class="cover-cta__text">
+                  <span>Let&rsquo;s Take</span>
+                  <span>The Rounds.</span>
+                </span>
+
+                <svg class="cover-cta__arrow" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <path class="arrow-loop"
+                    d="M4 47 C24 44, 48 34, 52 19 C55 9, 44 4, 36 10 C28 16, 29 31, 43 36 C59 42, 85 26, 108 11"
+                    stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="arrow-head" d="M92 9 L110 10 L103 26" stroke="currentColor" stroke-width="3.2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 02 — SECTION 01: EDITORIAL BIOGRAPHY OPENER (Dark Magazine)
+             ============================================================ -->
+        <article class="dossier-page mag-dark" id="page-2" data-page="2" data-title="Profile & Biography"
+          aria-label="Page 2: Professional Profile and Biography">
+          <!-- Full-Bleed Atmospheric Keynote Opener -->
+          <div class="p2-hero">
+            <img class="p2-hero__img" src="assets/dr-lal-podium.jpg" alt="Dr. S.S. Lal speaking on stage"
+              loading="lazy">
+            <div class="p2-hero__fade" aria-hidden="true"></div>
+
+            <div class="mag-stamp mag-stamp--light" aria-hidden="true">PROFILE</div>
+
+            <div class="p2-hero__overlay">
+              <p class="mono-kicker">PROFESSIONAL PROFILE &amp; BIOGRAPHY</p>
+              <h2 class="p2-headline">
+                THE OTHER<br><em>Half Of Me.</em>
+              </h2>
+            </div>
+          </div>
+
+          <div class="p2-body">
+            <!-- Open Editorial Numbers Bar (No Boxes!) -->
+            <div class="p2-stats">
+              <div class="stat-open">
+                <strong>25+</strong>
+                <span>Years in Global<br>Public Health</span>
+              </div>
+              <div class="stat-open">
+                <strong>30+</strong>
+                <span>Countries<br>Led Programs</span>
+              </div>
+              <div class="stat-open">
+                <strong>06</strong>
+                <span>Nations Lived<br>&amp; Worked</span>
+              </div>
+              <div class="stat-open">
+                <strong>500+</strong>
+                <span>Weekly Health<br>TV Episodes</span>
+              </div>
+            </div>
+
+            <!-- Generous Magazine Narrative Columns -->
+            <div class="p2-editorial">
+              <p class="p2-lead">
+                Dr. S.S. Lal is an internationally acclaimed public health leader with over 25 years of global
+                experience across academic institutions, United Nations agencies, international organizations, and
+                philanthropic foundations. A permanent resident of the USA, he has lived and worked in <strong>India,
+                  the USA, Switzerland, East Timor, Ethiopia, and Cambodia</strong>, leading public health programs in
+                over 30 countries across Asia, Africa, Europe, and the Americas.
+              </p>
+
+              <div class="p2-cols">
+                <p>
+                  His work spans infectious disease control (including Tuberculosis, HIV, Malaria, and COVID-19),
+                  antimicrobial resistance, noncommunicable diseases, digital health, health systems strengthening,
+                  private sector engagement, and policy advocacy. He has held senior leadership roles at the World
+                  Health Organization (WHO), The Global Fund, PATH, FHI 360, and the Wadhwani Foundation, while serving
+                  as a consultant for WHO, UNEP, the World Bank, and The Global Fund.
+                </p>
+                <p>
+                  As Founder of the Global Institute of Public Health (India) and President of the Global Foundation for
+                  Health and Hygiene (USA), he has played a pivotal role in building global health portfolios and
+                  establishing public health institutions. A prolific writer and communicator, Dr. Lal hosted over 500
+                  episodes of a weekly health television program&mdash;the first hosted by a medical doctor in
+                  India&mdash;and regularly contributes as a columnist, media panelist, and creative author.
+                </p>
+              </div>
+            </div>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>DR. S.S. LAL &middot; PROFILE &amp; BIOGRAPHY</span>
+              <span class="mag-folio__num">02 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 03 — CURRENT MANDATES & PROFESSIONAL AFFILIATIONS (Dark Editorial)
+             ============================================================ -->
+        <article class="dossier-page mag-dark p3-stage" id="page-3" data-page="3"
+          data-title="Current Mandates & Affiliations"
+          aria-label="Page 3: Current Mandates and Professional Affiliations">
+          <div class="mag-stamp mag-stamp--light" aria-hidden="true">MANDATES</div>
+
+          <div class="mag-pad p3-layout">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>EXECUTIVE LEADERSHIP &amp; STANDING</span>
+              <span>ACTIVE ROLES &middot; GLOBAL AFFILIATIONS</span>
+            </header>
+
+            <!-- Top Hero: Summit Portrait + Prominent Current Mandates -->
+            <section class="p3-top" aria-label="Current Mandates">
+              <figure class="p3-portrait">
+                <img src="assets/dr-lal-summit.jpg" alt="Dr. S.S. Lal attending a global health summit" loading="lazy">
+              </figure>
+
+              <div class="p3-mandates-col">
+                <p class="mono-kicker">ACTIVE EXECUTIVE ROLES</p>
+                <h2 class="mag-display p3-title">CURRENT <em>Mandates.</em></h2>
+
+                <ul class="p3-mandates-grid">
+                  <li class="is-lead">
+                    <span class="p3-live"><i aria-hidden="true"></i>01/2024 &ndash; PRESENT</span>
+                    <h3>Director, Asia-Pacific</h3>
+                    <p>ReAct &ndash; Action on Antibiotic Resistance</p>
+                  </li>
+
+                  <li>
+                    <span class="p3-live"><i aria-hidden="true"></i>07/2020 &ndash; PRESENT</span>
+                    <h3>Professor &amp; Head of Public Health</h3>
+                    <p>Global Institute of Public Health (GIPH), India</p>
+                  </li>
+
+                  <li>
+                    <span class="p3-live"><i aria-hidden="true"></i>CURRENT</span>
+                    <h3>Consultant (Tuberculosis)</h3>
+                    <p>UNOPS, Geneva</p>
+                  </li>
+
+                  <li>
+                    <span class="p3-live"><i aria-hidden="true"></i>10/2021 &ndash; PRESENT</span>
+                    <h3>Visiting Professor (Public Health)</h3>
+                    <p>Wayanad Institute of Medical Sciences (WIMS), India</p>
+                  </li>
+
+                  <li class="p3-mandates-grid__wide">
+                    <span class="p3-live"><i aria-hidden="true"></i>04/2019 &ndash; PRESENT</span>
+                    <div>
+                      <h3>Founder President</h3>
+                      <p>Global Foundation for Health and Hygiene (GFHH), USA</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- Bottom Full-Width 2-Column Editorial Index: All 13 Professional Affiliations -->
+            <section class="p3-affils" aria-label="Professional Affiliations">
+              <div class="p3-affils__head">
+                <h3 class="p3-affils__title">PROFESSIONAL <em>Affiliations</em></h3>
+                <span class="p3-affils__rule" aria-hidden="true"></span>
+                <span class="p3-affils__count">GLOBAL &amp; ACADEMIC</span>
+              </div>
+
+              <ul class="p3-affil-grid">
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Member, WHO-led Global Subgroup / Core Group</strong>
+                    <span class="p3-affil__tag">PPM TB</span>
+                  </div>
+                  <p>Public-Private Mix (PPM) in Tuberculosis</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Visiting Professor</strong>
+                    <span class="p3-affil__tag">INDIA</span>
+                  </div>
+                  <p>Wayanad Institute of Medical Sciences, India</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Guest Faculty</strong>
+                    <span class="p3-affil__tag">TOKYO</span>
+                  </div>
+                  <p>Research Institute of TB, Tokyo, Japan</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Guest Faculty</strong>
+                    <span class="p3-affil__tag">INDIA</span>
+                  </div>
+                  <p>Achutha Menon Centre &mdash; National Public Health School in India</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>International Coordinator</strong>
+                    <span class="p3-affil__tag">IMA</span>
+                  </div>
+                  <p>Indian Medical Association</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Reviewer, WHO Bulletin</strong>
+                    <span class="p3-affil__tag">WHO</span>
+                  </div>
+                  <p>Bulletin of the World Health Organization</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>WHO-Designated TB Expert &amp; Trainer</strong>
+                    <span class="p3-affil__tag">WHO</span>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>PhD Thesis Evaluator</strong>
+                    <span class="p3-affil__tag">AIIMS</span>
+                  </div>
+                  <p>All India Institute of Medical Sciences, New Delhi, India</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Member, Technical Review Panel</strong>
+                    <span class="p3-affil__tag">2017&ndash;20</span>
+                  </div>
+                  <p>The Global Fund, Geneva</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Member, WHO-led Global Subgroup</strong>
+                    <span class="p3-affil__tag">2016&ndash;19</span>
+                  </div>
+                  <p>Pediatric Tuberculosis</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Member, Board of Governors</strong>
+                    <span class="p3-affil__tag">2016&ndash;19</span>
+                  </div>
+                  <p>Association of Kerala Medical Graduates, North America</p>
+                </li>
+
+                <li>
+                  <div class="p3-affil__row">
+                    <strong>Member, State Health Policy Drafting Committee</strong>
+                    <span class="p3-affil__tag">1999</span>
+                  </div>
+                  <p>Kerala State</p>
+                </li>
+
+                <li class="p3-affil-grid__wide">
+                  <div class="p3-affil__row">
+                    <strong>Member, Health Policy Committee of Kerala State Government</strong>
+                    <span class="p3-affil__tag">1995&ndash;96</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>CURRENT MANDATES &amp; PROFESSIONAL AFFILIATIONS</span>
+              <span class="mag-folio__num">03 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 04 — SECTION 01 (CONT.): GLOBAL LEADERSHIP & FIELD IMPACT (Warm Bone Magazine)
+             ============================================================ -->
+        <article class="dossier-page mag-bone" id="page-4" data-page="4" data-title="Global Track & Field Impact"
+          aria-label="Page 4: Global Executive Positions and Field Impact">
+          <div class="mag-pad">
+            <header class="mag-topbar mag-topbar--bone">
+              <span>EXECUTIVE TRACK</span>
+              <span>GENEVA &middot; WASHINGTON DC &middot; AFRICA &middot; INDIA</span>
+            </header>
+
+            <div class="p4-head">
+              <h2 class="mag-display mag-display--ink">ACROSS <em>30+</em><br>NATIONS.</h2>
+              <img class="p4-map" src="assets/world-map.png" alt="" aria-hidden="true">
+            </div>
+
+            <!-- Spacious 2x2 Open Editorial Grid (No Boxes — Clean Hairlines Only) -->
+            <div class="p4-roles-grid">
+              <div class="p4-role">
+                <span class="p4-role__date">10/2022 &ndash; 05/2023</span>
+                <h3>Director &ndash; Public Health</h3>
+                <p>Wadhwani Foundation / Wadhwani Institute of Digital Public Health</p>
+              </div>
+
+              <div class="p4-role">
+                <span class="p4-role__date">07/2021 &ndash; 09/2022</span>
+                <h3>Senior Public Health Expert</h3>
+                <p>UNEP, Geneva / HYPREP, Ogoniland, Nigeria</p>
+              </div>
+
+              <div class="p4-role">
+                <span class="p4-role__date">02/2019 &ndash; 07/2020</span>
+                <h3>Director, Infectious Diseases (TB Portfolio)</h3>
+                <p>FHI 360, Washington DC, USA</p>
+              </div>
+
+              <div class="p4-role">
+                <span class="p4-role__date">01/2013 &ndash; 12/2018</span>
+                <h3>Technical Director (Global TB Portfolio)</h3>
+                <p>PATH, Washington DC, USA</p>
+              </div>
+            </div>
+
+            <!-- Candid Editorial Photo Diptych -->
+            <div class="p4-diptych">
+              <figure class="p4-pic">
+                <img src="assets/dr-lal-un-env.jpg" alt="Dr. S.S. Lal representing UN Environment" loading="lazy">
+                <figcaption>UNITED NATIONS ENVIRONMENT &middot; GENEVA &amp; NIGERIA</figcaption>
+              </figure>
+              <figure class="p4-pic">
+                <img src="assets/dr-lal-community.jpg" alt="Dr. S.S. Lal engaging directly with community members"
+                  loading="lazy">
+                <figcaption>GRASSROOTS PUBLIC HEALTH &middot; COMMUNITY ENGAGEMENT</figcaption>
+              </figure>
+            </div>
+
+            <!-- High-Contrast Editorial International Experience Band -->
+            <section class="p4-intl" aria-label="International Experience">
+              <div class="p4-intl__head">
+                <span class="mono-kicker">INTERNATIONAL EXPERIENCE</span>
+                <span class="p4-intl__sub">Long-term oversight on program implementation</span>
+              </div>
+
+              <div class="p4-intl__rows">
+                <div class="p4-intl__row">
+                  <span class="p4-intl__lbl">LONG-TERM</span>
+                  <p class="p4-intl__countries p4-intl__countries--gold">
+                    India &middot; East Timor &middot; Switzerland &middot; USA &middot; Cambodia &middot; Ethiopia
+                  </p>
+                </div>
+
+                <div class="p4-intl__row">
+                  <span class="p4-intl__lbl">PROGRAM OVERSIGHT</span>
+                  <p class="p4-intl__countries">
+                    Ukraine &middot; Malaysia &middot; China &middot; Bangladesh &middot; Vietnam &middot; Tanzania
+                    &middot; Kenya &middot; Ethiopia &middot; DR Congo &middot; Zambia &middot; Indonesia &middot;
+                    Mexico
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <footer class="mag-folio mag-folio--bone">
+              <span>GLOBAL LEADERSHIP &amp; FIELD IMPACT</span>
+              <span class="mag-folio__num">04 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 05 — ACADEMIC & PROFESSIONAL QUALIFICATIONS (Editorial Academic Charter Spread)
+             ============================================================ -->
+        <article class="dossier-page mag-dark p5-stage" id="page-5" data-page="5"
+          data-title="Academic & Professional Qualifications"
+          aria-label="Page 5: Academic and Professional Qualifications">
+          <div class="p5-watermark" aria-hidden="true">DEGREES</div>
+          <div class="mag-stamp mag-stamp--light" aria-hidden="true">EDUCATION</div>
+
+          <div class="mag-pad p5-layout">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>EDUCATION &amp; CREDENTIALS</span>
+              <span>1982 &mdash; 2019 &middot; 7 QUALIFICATIONS</span>
+            </header>
+
+            <!-- Unmistakable Academic Masthead -->
+            <div class="p5-masthead">
+              <div class="p5-masthead__title">
+                <p class="mono-kicker">CURRICULUM &amp; HIGHER EDUCATION</p>
+                <h2 class="mag-display p5-title">ACADEMIC <em>&amp; Professional</em><br>QUALIFICATIONS.</h2>
+              </div>
+              <p class="p5-masthead__lead">
+                Four decades of multidisciplinary scholarship uniting clinical medicine, public health, management, and
+                doctoral health policy research.
+              </p>
+            </div>
+
+            <!-- Centerpiece Doctoral Charter Plate (PhD · University of Leiden) -->
+            <section class="p5-charter" aria-label="Doctoral Qualification">
+              <div class="p5-charter__inner">
+                <div class="p5-charter__left">
+                  <span class="p5-charter__badge">DOCTORATE &middot; AWARDED MAY 2019</span>
+                  <div class="p5-charter__deg">
+                    <strong>PhD</strong>
+                    <div>
+                      <h3>Health Policy</h3>
+                      <p>University of Leiden, Netherlands</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Minimal Architectural Academic Crest / Mortarboard SVG -->
+                <div class="p5-charter__crest" aria-hidden="true">
+                  <svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="44" cy="44" r="40" stroke-dasharray="3 4" opacity="0.45" />
+                    <circle cx="44" cy="44" r="33" opacity="0.28" />
+                    <!-- Clean Mortarboard -->
+                    <polygon points="44,25 68,36 44,47 20,36" stroke-width="2" />
+                    <path d="M29 41v12c0 4.2 6.7 7.5 15 7.5s15-3.3 15-7.5V41" stroke-width="1.9" />
+                    <path d="M68 36v14" stroke-width="1.8" />
+                    <circle cx="68" cy="52" r="2.2" fill="currentColor" />
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- Discipline Group 1: Clinical Medicine & Public Health -->
+            <section class="p5-group" aria-label="Clinical Medicine and Public Health Degrees">
+              <div class="p5-group__head">
+                <span class="p5-group__label">CLINICAL MEDICINE &amp; PUBLIC HEALTH</span>
+                <span class="p5-group__rule" aria-hidden="true"></span>
+              </div>
+
+              <div class="p5-grid-two">
+                <article class="acad-card">
+                  <div class="acad-card__top">
+                    <span class="acad-abbr">MBBS</span>
+                    <span class="acad-yr">1990</span>
+                  </div>
+                  <h3>Medicine</h3>
+                  <p>Trivandrum Medical College, India</p>
+                </article>
+
+                <article class="acad-card">
+                  <div class="acad-card__top">
+                    <span class="acad-abbr">MPH</span>
+                    <span class="acad-yr">1998</span>
+                  </div>
+                  <h3>Master of Public Health</h3>
+                  <p>SCT Institute for Medical Sciences and Technology, India</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Discipline Group 2: Management & Administration -->
+            <section class="p5-group" aria-label="Management and Administration Qualifications">
+              <div class="p5-group__head">
+                <span class="p5-group__label">MANAGEMENT &amp; EXECUTIVE ADMINISTRATION</span>
+                <span class="p5-group__rule" aria-hidden="true"></span>
+              </div>
+
+              <div class="p5-grid-three">
+                <article class="acad-card acad-card--compact">
+                  <div class="acad-card__top">
+                    <span class="acad-abbr acad-abbr--md">MBA</span>
+                    <span class="acad-yr">2010</span>
+                  </div>
+                  <h3>Master of Business Administration</h3>
+                  <p>IGNOU, New Delhi, India</p>
+                </article>
+
+                <article class="acad-card acad-card--compact">
+                  <div class="acad-card__top">
+                    <span class="acad-abbr acad-abbr--md">PGDM</span>
+                    <span class="acad-yr">1997</span>
+                  </div>
+                  <h3>Post Graduate Diploma in Management</h3>
+                  <p>IGNOU, India</p>
+                </article>
+
+                <article class="acad-card acad-card--compact">
+                  <div class="acad-card__top">
+                    <span class="acad-abbr acad-abbr--md">PGDHRM</span>
+                    <span class="acad-yr">1998</span>
+                  </div>
+                  <h3>Post Graduate Diploma in HR Management</h3>
+                  <p>IGNOU, India</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Scientific Foundation Strip (B.Sc 1982) -->
+            <section class="p5-foundation" aria-label="Undergraduate Scientific Foundation">
+              <div class="p5-foundation__row">
+                <span class="p5-foundation__tag">UNDERGRADUATE FOUNDATION</span>
+                <div class="p5-foundation__main">
+                  <strong>B.Sc</strong>
+                  <span>Bachelor Degree in Chemistry &middot; <em>India</em></span>
+                </div>
+                <span class="acad-yr">1982</span>
+              </div>
+            </section>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>ACADEMIC &amp; PROFESSIONAL QUALIFICATIONS</span>
+              <span class="mag-folio__num">05 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 06 — SECTION 03 & 04: CREDENTIALS, LICENCES & ACCREDITATIONS (Two-Tone Editorial)
+             ============================================================ -->
+        <article class="dossier-page mag-split-page" id="page-6" data-page="6"
+          data-title="Certifications, Licences & Accreditations"
+          aria-label="Page 6: Certifications, Licences and Accreditations">
+          <!-- Upper Dark Charcoal Zone -->
+          <section class="p6-upper">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>TECHNICAL CREDENTIALS</span>
+              <span>WHO &middot; AIIMS &middot; GLOBAL HEALTH</span>
+            </header>
+
+            <div class="p6-title-row">
+              <div>
+                <p class="mono-kicker">PROFESSIONAL CERTIFICATIONS &amp; TECHNICAL CREDENTIALS</p>
+                <h2 class="mag-display mag-display--med">CERTIFIED TO <em>Lead.</em></h2>
+              </div>
+            </div>
+
+            <div class="p6-creds">
+              <article class="p6-cred">
+                <span class="p6-cred__idx">01 /</span>
+                <div>
+                  <h3>WHO-Designated Technical Expert &amp; Lead Trainer</h3>
+                  <p>Certified lead trainer and senior technical consultant for the programmatic management of
+                    Drug-Resistant Tuberculosis (MDR-TB), Antimicrobial Resistance (AMR), and Public-Private Mix (PPM)
+                    DOTS interventions globally.</p>
+                </div>
+              </article>
+
+              <article class="p6-cred">
+                <span class="p6-cred__idx">02 /</span>
+                <div>
+                  <h3>Academic Mentorship &amp; PhD Evaluator Credential</h3>
+                  <p>Designated PhD Thesis Evaluator for the All India Institute of Medical Sciences (AIIMS), New Delhi;
+                    Academic Guide and Mentor for PhD &amp; MPH scholars under Kerala University of Health Sciences
+                    (KUHS), IGNOU, and Manipal University.</p>
+                </div>
+              </article>
+
+              <article class="p6-cred">
+                <span class="p6-cred__idx">03 /</span>
+                <div>
+                  <h3>Global Health Security &amp; Epidemiology Credentials</h3>
+                  <p>Over 25 years of certified technical oversight across WHO, The Global Fund, PATH, FHI 360, UNEP,
+                    and the World Bank in managing large-scale public health programs across 30+ countries.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Lower Warm Bone Zone -->
+          <section class="p6-lower">
+            <div class="p6-lower__head">
+              <div class="p6-title-row p6-title-row--ink">
+                <div>
+                  <p class="mono-kicker mono-kicker--ink">STATUTORY &amp; INSTITUTIONAL STANDING</p>
+                  <h2 class="mag-display mag-display--ink mag-display--med">LICENCES &amp; ACCREDITATIONS.</h2>
+                </div>
+              </div>
+            </div>
+
+            <div class="p6-licences">
+              <div class="lic-col">
+                <span class="lic-tag">MEDICAL</span>
+                <h3>Medical Practitioner Registration</h3>
+                <p>Registered Medical Practitioner (MBBS) under the Kerala State Medical Council / Medical Council of
+                  India (MCI).</p>
+              </div>
+
+              <div class="lic-col">
+                <span class="lic-tag">FACULTY</span>
+                <h3>Academic &amp; Institutional Accreditations</h3>
+                <p>Recognized Doctoral / PhD Guide and Master of Public Health (MPH) Senior Faculty, Kerala University
+                  of Health Sciences (KUHS).</p>
+              </div>
+
+              <div class="lic-col">
+                <span class="lic-tag">PEER REVIEW</span>
+                <h3>Peer Reviewer Accreditation</h3>
+                <p>Peer Reviewer for the <em>Bulletin of the World Health Organization</em> (WHO Bulletin).</p>
+              </div>
+
+              <div class="lic-col">
+                <span class="lic-tag">DIGITAL AI</span>
+                <h3>Digital Health Advisory Accreditation</h3>
+                <p>Empaneled Global Health Advisor for digital public health platforms, including
+                  <strong>Qure.ai</strong> and <strong>Dure Technologies</strong>.
+                </p>
+              </div>
+            </div>
+
+            <footer class="mag-folio mag-folio--bone">
+              <span>CERTIFICATIONS, LICENCES &amp; ACCREDITATIONS</span>
+              <span class="mag-folio__num">06 / 12</span>
+            </footer>
+          </section>
+        </article>
+
+        <!-- ============================================================
+             PAGE 07 — LANDMARK RESEARCH & CITATIONS (Asymmetric Editorial Split)
+             ============================================================ -->
+        <article class="dossier-page mag-bone p7-stage" id="page-7" data-page="7" data-title="Publications & Citations"
+          aria-label="Page 7: Publications, Citations and Research">
+          <div class="p7-split">
+            <!-- Left Full-Height Dark Editorial Anchor Rail -->
+            <aside class="p7-rail">
+              <div class="p7-rail__top">
+                <p class="mono-kicker">PEER-REVIEWED RESEARCH</p>
+                <h2 class="mag-display p7-title">LANDMARK<br><em>Research.</em></h2>
+              </div>
+
+              <div class="p7-rail__stat">
+                <span class="p7-giant">740</span>
+                <span class="p7-giant-cap">CITATIONS ACROSS<br>9 FEATURED WORKS</span>
+              </div>
+
+              <p class="p7-intro">
+                Profound record of peer-reviewed publications across top medical and global health journals focusing
+                on tuberculosis elimination, health system economics, and public-private sector integration.
+              </p>
+
+              <figure class="p7-rail__portrait" aria-hidden="true">
+                <img src="assets/dr-lal-research-cutout.png" alt="" width="335" height="442" loading="lazy"
+                  decoding="async">
+              </figure>
+
+              <div class="p7-rail__journals">
+                <span>INDEXED IN</span>
+                <p>BMJ &middot; IJTLD &middot; NMJI &middot; JID</p>
+              </div>
+            </aside>
+
+            <!-- Right Spacious Warm-Bone Editorial Bibliography (Articles 01 - 04) -->
+            <div class="p7-main">
+              <header class="mag-topbar mag-topbar--bone">
+                <span>PUBLICATIONS, CITATIONS &amp; RESEARCH</span>
+                <span>ARTICLES 01 &ndash; 04</span>
+              </header>
+
+              <ol class="p7-list">
+                <li class="p7-item p7-item--lead">
+                  <div class="p7-item__head">
+                    <span class="p7-num">01</span>
+                    <span class="p7-journal"><em>BMJ (British Medical Journal)</em>, 332(7541), 574&ndash;578 (2006)</span>
+                    <div class="p7-cite"><strong>229</strong><span>CITES</span></div>
+                  </div>
+                  <h3>Improving tuberculosis control through public-private collaboration in India: literature review</h3>
+                  <p>Dewan PK, <strong>Lal SS</strong>, Lonnroth K, Wares F, Uplekar M, Sahu S, Granich R, et al.</p>
+                </li>
+
+                <li class="p7-item">
+                  <div class="p7-item__head">
+                    <span class="p7-num">02</span>
+                    <span class="p7-journal"><em>National Medical Journal of India</em>, 13(5), 231&ndash;236 (2000)</span>
+                    <div class="p7-cite"><strong>158</strong><span>CITES</span></div>
+                  </div>
+                  <h3>Knowledge and attitude of college students in Kerala towards HIV/AIDS, sexually transmitted diseases and sexuality</h3>
+                  <p><strong>Lal SS</strong>, Vasan RS, Sarma PS, Thankappan KR</p>
+                </li>
+
+                <li class="p7-item">
+                  <div class="p7-item__head">
+                    <span class="p7-num">03</span>
+                    <span class="p7-journal"><em>The International Journal of Tuberculosis and Lung Disease (IJTLD)</em>, 13(6), 698&ndash;704 (2009)</span>
+                    <div class="p7-cite"><strong>102</strong><span>CITES</span></div>
+                  </div>
+                  <h3>Economic evaluation of public-private mix for tuberculosis care and control, India. Part I. Socio-economic profile and costs among tuberculosis patients</h3>
+                  <p>Pantoja A, Floyd K, Unnikrishnan KP, Jitendra R, Padma MR, <strong>Lal SS</strong>, Uplekar M, Chauhan LS, Kumar P</p>
+                </li>
+
+                <li class="p7-item">
+                  <div class="p7-item__head">
+                    <span class="p7-num">04</span>
+                    <span class="p7-journal"><em>The International Journal of Tuberculosis and Lung Disease (IJTLD)</em>, 13(6), 705&ndash;712 (2009)</span>
+                    <div class="p7-cite"><strong>72</strong><span>CITES</span></div>
+                  </div>
+                  <h3>Economic evaluation of public-private mix for tuberculosis care and control, India. Part II. Cost and cost-effectiveness</h3>
+                  <p>Pantoja A, L&ouml;nnroth K, <strong>Lal SS</strong>, Chauhan LS, Uplekar M, Padma MR, Unnikrishnan KP, Rajesh J, Kumar P, Sahu S</p>
+                </li>
+              </ol>
+
+              <footer class="mag-folio mag-folio--bone">
+                <span>SELECTED HIGH-IMPACT PUBLICATIONS</span>
+                <span class="mag-folio__num">07 / 12</span>
+              </footer>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 08 — PUBLISHED BOOKS, RESEARCH & WHO FRAMEWORKS (Dark Editorial)
+             ============================================================ -->
+        <article class="dossier-page mag-dark" id="page-8" data-page="8"
+          data-title="Books, Research & Policy Frameworks"
+          aria-label="Page 8: Published Books, Journal Articles, Book Chapters and WHO Frameworks">
+          <div class="mag-pad p8-layout">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>PUBLISHED BOOKS &amp; RESEARCH</span>
+              <span>LITERATURE &middot; ARTICLES &middot; GLOBAL FRAMEWORKS</span>
+            </header>
+
+            <!-- Editorial Authored Books Showcase -->
+            <section class="p8-books" aria-label="Published Books by Dr. S.S. Lal">
+              <div class="p8-books__head">
+                <div>
+                  <p class="mono-kicker">CREATIVE AUTHORSHIP &amp; LITERARY WORKS</p>
+                  <h2 class="mag-display p8-books__title">AUTHORED <em>Books.</em></h2>
+                </div>
+                <span class="p8-books__note">Fiction &amp; Hospital Chronicles<br>in Malayalam</span>
+              </div>
+
+              <div class="p8-books__shelf">
+                <article class="book-card">
+                  <figure class="book-card__cover book-card__cover--cutout">
+                    <img src="assets/book-white-coat-junction.png" alt="White Coat Junction book cover by Dr. S.S. Lal"
+                      loading="lazy">
+                  </figure>
+                  <div class="book-card__meta">
+                    <span class="book-tag">NOVEL &middot; HARITHAM BOOKS</span>
+                    <h3>White Coat Junction</h3>
+                    <p>Chronicles of hospital life&mdash;an acclaimed Malayalam novel portraying the lived human
+                      realities inside healthcare.</p>
+                  </div>
+                </article>
+
+                <article class="book-card">
+                  <figure class="book-card__cover book-card__cover--flat">
+                    <img src="assets/book-tittoni.jpg" alt="Tittoni book cover by Dr. S.S. Lal" loading="lazy">
+                  </figure>
+                  <div class="book-card__meta">
+                    <span class="book-tag">SHORT STORY COLLECTION</span>
+                    <h3>Tittoni</h3>
+                    <p>Evocative Malayalam short stories commended by literary stalwart C. Radhakrishnan for blending
+                      poignancy and wit.</p>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Clean Dark Open List (Articles 05 - 09) -->
+            <ol class="mag-pubs mag-pubs--dark" start="5">
+              <li class="mag-pub mag-pub--dark">
+                <div class="mag-pub__cite mag-pub__cite--dark"><strong>68</strong><span>CITES</span></div>
+                <div class="mag-pub__body">
+                  <div class="mag-pub__eyebrow">05 &middot; <em>IJTLD</em>, 15(1), 97&ndash;104 (2011)</div>
+                  <h3>Intensified scale-up of public-private mix: a systems approach to tuberculosis care and control in
+                    India</h3>
+                  <p><strong>Lal SS</strong>, Sahu S, Wares F, L&ouml;nnroth K, Chauhan LS, Uplekar M</p>
+                </div>
+              </li>
+
+              <li class="mag-pub mag-pub--dark">
+                <div class="mag-pub__cite mag-pub__cite--dark"><strong>52</strong><span>CITES</span></div>
+                <div class="mag-pub__body">
+                  <div class="mag-pub__eyebrow">06 &middot; <em>Indian Journal of Tuberculosis</em>, 67(2),
+                    189&ndash;201 (2020)</div>
+                  <h3>Tapping private health sector for public health program? Findings of a novel intervention to
+                    tackle TB in Mumbai, India</h3>
+                  <p>Shibu V, Daksha S, Rishabh C, Sunil K, Devesh G, <strong>Lal S</strong>, Jyoti S, Kiran R, et al.
+                  </p>
+                </div>
+              </li>
+
+              <li class="mag-pub mag-pub--dark">
+                <div class="mag-pub__cite mag-pub__cite--dark"><strong>37</strong><span>CITES</span></div>
+                <div class="mag-pub__body">
+                  <div class="mag-pub__eyebrow">07 &middot; <em>Tropical Medicine &amp; International Health</em>,
+                    16(6), 685&ndash;692 (2011)</div>
+                  <h3>Global Fund financing of public&ndash;private mix approaches for delivery of tuberculosis care
+                  </h3>
+                  <p><strong>Lal SS</strong>, Uplekar M, Katz I, Lonnroth K, Komatsu R, Yesudian Dias HM, et al.</p>
+                </div>
+              </li>
+
+              <li class="mag-pub mag-pub--dark">
+                <div class="mag-pub__cite mag-pub__cite--dark"><strong>19</strong><span>CITES</span></div>
+                <div class="mag-pub__body">
+                  <div class="mag-pub__eyebrow">08 &middot; <em>Journal of Infectious Diseases</em>, 205(suppl_2),
+                    S274&ndash;S283 (2012)</div>
+                  <h3>Global fund financing of tuberculosis services delivery in prisons</h3>
+                  <p>Lee D, <strong>Lal SS</strong>, Komatsu R, Zumla A, Atun R</p>
+                </div>
+              </li>
+
+              <li class="mag-pub mag-pub--dark">
+                <div class="mag-pub__cite mag-pub__cite--dark"><strong>03</strong><span>CITES</span></div>
+                <div class="mag-pub__body">
+                  <div class="mag-pub__eyebrow">09 &middot; <em>Preventive Medicine: Research &amp; Reviews</em>, 1(6),
+                    315&ndash;320 (2024)</div>
+                  <h3>Zoonotic disease risk perception and infection control practices amongst veterinarians in Kerala,
+                    India</h3>
+                  <p>Mithun TK, <strong>Lal SS</strong>, Nayar KR</p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Editorial Policy & Book Chapter Strip -->
+            <div class="p8-frameworks">
+              <div class="p8-fw-col">
+                <span class="mono-kicker">BOOK CHAPTER</span>
+                <h4>Public-private mix in the revised National TB Control Programme</h4>
+                <p>Agarwal SP, Sehgal S, <strong>Lal SS</strong> &middot; <em>Tuberculosis Control in India</em>, pp.
+                  135&ndash;144 (2005)</p>
+              </div>
+              <div class="p8-fw-col">
+                <span class="mono-kicker">WHO GUIDELINES &amp; PEER REVIEW</span>
+                <h4>WHO Technical Guidelines &amp; Peer Review Contributions</h4>
+                <p>Peer reviewer for the <em>Bulletin of the World Health Organization</em> and author/contributor for
+                  technical frameworks on Programmatic Management of MDR-TB, AMR, and Digital Health in TB.</p>
+              </div>
+            </div>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>PUBLICATIONS, BOOK CHAPTERS &amp; POLICY FRAMEWORKS</span>
+              <span class="mag-folio__num">08 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 09 — AWARDS & HONOURS — CREATIVE "AROUND HIS PIC" SPREAD (6 Awards)
+             ============================================================ -->
+        <article class="dossier-page mag-dark p9-stage" id="page-9" data-page="9"
+          data-title="Awards, Honours & Recognitions" aria-label="Page 9: Awards, Honours, and Recognitions">
+          <!-- Giant Magazine Watermark Behind Cutout -->
+          <div class="p9-watermark" aria-hidden="true">HONOURS</div>
+          <div class="p9-halo" aria-hidden="true"></div>
+
+          <div class="mag-pad p9-shell">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>DISTINCTIONS</span>
+              <span>1995 &mdash; 2026</span>
+            </header>
+
+            <div class="p9-title">
+              <p class="mono-kicker">AWARDS, HONOURS &amp; RECOGNITIONS</p>
+              <h2 class="mag-display">HONOURED <em>&amp; Recognized.</em></h2>
+            </div>
+
+            <!-- Creative Symmetrical 6-Award Orbit Around Dr. S.S. Lal's Cutout Portrait -->
+            <div class="orbit-canvas">
+              <!-- Center Cutout Portrait Rising From Bottom -->
+              <figure class="orbit-center">
+                <img src="assets/dr-ss-lal-portrait.webp" alt="Dr. S.S. Lal surrounded by his awards and honours"
+                  loading="lazy">
+              </figure>
+
+              <!-- Editorial Curved Callout Connectors (Symmetrical 3 Left / 3 Right — 100% over dark background) -->
+              <svg class="orbit-arrows" viewBox="0 0 1000 1040" fill="none" aria-hidden="true">
+                <!-- Connector 1: Top-Left (2026) -->
+                <path d="M275 185 C322 222, 348 266, 358 318" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  opacity="0.92" />
+                <path d="M344 304 L358 320 L369 301" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.92" />
+
+                <!-- Connector 2: Top-Right (2012) -->
+                <path d="M725 185 C678 222, 652 266, 642 318" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  opacity="0.92" />
+                <path d="M631 301 L642 320 L656 304" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.92" />
+
+                <!-- Connector 3: Mid-Left (2005) cover-style curly loop -->
+                <path d="M195 508 C236 484, 264 522, 240 542 C222 556, 212 528, 240 518 C272 508, 298 522, 324 536"
+                  stroke="#D0D2D8" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+                <path d="M310 540 L327 537 L319 521" stroke="#D0D2D8" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.92" />
+
+                <!-- Connector 4: Mid-Right (2001) cover-style mirrored loop -->
+                <path d="M805 508 C764 484, 736 522, 760 542 C778 556, 788 528, 760 518 C728 508, 702 522, 676 536"
+                  stroke="#D0D2D8" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+                <path d="M690 540 L673 537 L681 521" stroke="#D0D2D8" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.92" />
+
+                <!-- Connector 5: Lower-Left (1997-98) cleanly in dark space outside left sleeve -->
+                <path d="M175 820 C186 780, 214 756, 252 746" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  opacity="0.95" />
+                <path d="M235 739 L255 745 L241 760" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.95" />
+
+                <!-- Connector 6: Lower-Right (1995) cleanly in dark space outside right sleeve -->
+                <path d="M825 820 C814 780, 786 756, 748 746" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  opacity="0.95" />
+                <path d="M765 739 L745 745 L759 760" stroke="#F3C248" stroke-width="3.2" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.95" />
+              </svg>
+
+              <!-- 1. Top-Left: 2026 International NCD Federation -->
+              <article class="orbit-node orbit-node--tl">
+                <span class="orbit-yr">2026</span>
+                <h3>International NCD Federation Award</h3>
+                <p>Award by the International NCD Federation</p>
+              </article>
+
+              <!-- 2. Top-Right: 2012 Dr. Menda Memorial -->
+              <article class="orbit-node orbit-node--tr">
+                <span class="orbit-yr">2012</span>
+                <h3>Dr. Menda Memorial National Oration Award</h3>
+                <p>Indian Medical Association</p>
+              </article>
+
+              <!-- 3. Mid-Left: 2005 Ranbaxy-IMA -->
+              <article class="orbit-node orbit-node--ml">
+                <span class="orbit-yr">2005</span>
+                <h3>Ranbaxy-IMA National Oration Award</h3>
+                <p>Indian Medical Association</p>
+              </article>
+
+              <!-- 4. Mid-Right: 2001 Best Presenter — Pulse -->
+              <article class="orbit-node orbit-node--mr">
+                <span class="orbit-yr">2001</span>
+                <h3>Best Presenter &mdash; Pulse</h3>
+                <p>Award for the Best Presenter of the first weekly television health show</p>
+              </article>
+
+              <!-- 5. Lower-Left: 1997-98 National Polio Plus -->
+              <article class="orbit-node orbit-node--bl">
+                <span class="orbit-yr">1997&ndash;98</span>
+                <h3>National Polio Plus Committee Award</h3>
+                <p>Rotary International</p>
+              </article>
+
+              <!-- 6. Lower-Right: 1995 Best IMA Secretary -->
+              <article class="orbit-node orbit-node--br">
+                <span class="orbit-yr">1995</span>
+                <h3>Best IMA Secretary in India</h3>
+                <p>National Award</p>
+              </article>
+            </div>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>AWARDS, HONOURS &amp; RECOGNITIONS</span>
+              <span class="mag-folio__num">09 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 10 — PAST GLOBAL ADVISORY & GOVERNANCE ROLES (Creative Magazine Spread)
+             ============================================================ -->
+        <article class="dossier-page mag-dark p10-stage" id="page-10" data-page="10"
+          data-title="Past Global Advisory Roles"
+          aria-label="Page 10: Past Global Advisory and Governance Roles">
+          <div class="p10-watermark" aria-hidden="true">ADVISORY</div>
+          <div class="mag-stamp mag-stamp--light" aria-hidden="true">ADVISORY</div>
+
+          <div class="mag-pad p10-layout">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>IMPORTANT PAST ADVISORY ROLES</span>
+              <span>WHO &middot; THE GLOBAL FUND &middot; ICMR &middot; IMA</span>
+            </header>
+
+            <!-- Hero Asymmetric Editorial Top: Display Headline + Globe & Summit Vignette -->
+            <div class="p10-hero">
+              <div class="p10-hero__left">
+                <p class="mono-kicker">PAST GLOBAL ADVISORY &amp; GOVERNANCE ROLES</p>
+                <h2 class="mag-display">AT THE GLOBAL<br><em>Policy Table.</em></h2>
+
+                <!-- Lead Mandate Highlighted Directly Below Headline -->
+                <article class="gov-lead">
+                  <div class="gov-lead__eyebrow">
+                    <span class="gov-pill">WHO GLOBAL</span>
+                    <span class="gov-lead__role">LEAD MANDATE</span>
+                  </div>
+                  <h3>Vice-Chair</h3>
+                  <p>WHO-led Global Working Group on Tuberculosis and Private Sector</p>
+                </article>
+              </div>
+
+              <!-- Creative Visual Cluster: World Map + Curved Policy Arcs + Framed Portrait -->
+              <div class="p10-visual">
+                <div class="p10-globe-box">
+                  <img class="p10-globe-img" src="assets/world-map.png" alt="" aria-hidden="true">
+                  <!-- Hand-drawn SVG flight/governance arcs linking Geneva, India & Global nodes -->
+                  <svg class="p10-arcs" viewBox="0 0 360 190" fill="none" aria-hidden="true">
+                    <path d="M98 74 C145 34, 198 36, 248 92" stroke="#F3C248" stroke-width="2" stroke-dasharray="4 5"
+                      stroke-linecap="round" />
+                    <path d="M174 68 C210 52, 232 64, 248 92" stroke="#F3C248" stroke-width="2"
+                      stroke-linecap="round" />
+                    <circle cx="98" cy="74" r="4" fill="#F3C248" />
+                    <circle cx="174" cy="68" r="5" fill="#F3C248" />
+                    <circle cx="174" cy="68" r="10" stroke="#F3C248" stroke-width="1.2" opacity="0.45" />
+                    <circle cx="248" cy="92" r="5" fill="#F3C248" />
+                    <circle cx="248" cy="92" r="10" stroke="#F3C248" stroke-width="1.2" opacity="0.45" />
+                  </svg>
+                  <span class="p10-map-tag">GENEVA &harr; INDIA &harr; GLOBAL</span>
+                </div>
+
+                <figure class="p10-vignette">
+                  <img src="assets/dr-lal-panel.jpg" alt="Dr. S.S. Lal advising on a global health panel"
+                    loading="lazy">
+                </figure>
+
+                <!-- Hand-drawn editorial loop arrow pointing from visual toward Geneva boards -->
+                <svg class="p10-doodle" viewBox="0 0 90 64" fill="none" aria-hidden="true">
+                  <path d="M74 6 C54 14, 34 20, 32 36 C30 47, 44 50, 48 41 C52 32, 37 26, 26 36 C17 44, 14 52, 12 58"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M6 48 L11 59 L21 52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Middle Tier: Geneva Flagship Boards (Asymmetric Editorial Feature Pair) -->
+            <div class="gov-geneva">
+              <article class="gov-spotlight">
+                <span class="gov-ghost-tag" aria-hidden="true">WHO</span>
+                <span class="gov-meta">GENEVA &middot; ADVISORY</span>
+                <h3>Member, STAG-TB</h3>
+                <p>Strategic and Technical Advisory Group for Tuberculosis, World Health Organization (WHO), Geneva</p>
+              </article>
+
+              <article class="gov-spotlight gov-spotlight--offset">
+                <span class="gov-ghost-tag" aria-hidden="true">TRP</span>
+                <span class="gov-meta">GENEVA &middot; 2017&ndash;2020</span>
+                <h3>Member, Technical Review Panel (TRP)</h3>
+                <p>The Global Fund to Fight AIDS, Tuberculosis and Malaria, Geneva</p>
+              </article>
+            </div>
+
+            <!-- Lower Tier: Staggered 2x2 Open Editorial Constellation (4 Specialized Appointments) -->
+            <div class="gov-constellation">
+              <article class="gov-tile">
+                <span class="gov-tile__kicker">DIGITAL HEALTH</span>
+                <h4>Member</h4>
+                <p>WHO Global Task Force on Digital Health for Tuberculosis</p>
+              </article>
+
+              <article class="gov-tile">
+                <span class="gov-tile__kicker">SCIENTIFIC RESEARCH</span>
+                <h4>Member</h4>
+                <p>International Scientific Advisory Group, ICMR India TB Research Consortium</p>
+              </article>
+
+              <article class="gov-tile">
+                <span class="gov-tile__kicker">PEDIATRIC TB &middot; 2016&ndash;2019</span>
+                <h4>Member</h4>
+                <p>WHO-led Global Subgroup on Pediatric TB</p>
+              </article>
+
+              <article class="gov-tile gov-tile--gold">
+                <span class="gov-tile__kicker">NATIONAL ADVISORY</span>
+                <h4>Public Health Advisor</h4>
+                <p>Indian Medical Association (IMA)</p>
+              </article>
+            </div>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>PAST GLOBAL ADVISORY &amp; GOVERNANCE ROLES</span>
+              <span class="mag-folio__num">10 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 11 — ORGANIZATIONAL LEADERSHIP & STATE POLICY (Warm Bone Magazine)
+             ============================================================ -->
+        <article class="dossier-page mag-bone" id="page-11" data-page="11" data-title="Public Leadership & Policy"
+          aria-label="Page 11: Leadership Roles and State Policy Committees">
+          <!-- Wide Cinematic Editorial Photo Header -->
+          <figure class="p11-banner">
+            <img src="assets/dr-lal-march.jpg" alt="Dr. S.S. Lal walking with national public leaders" loading="lazy">
+            <div class="p11-banner__grad" aria-hidden="true"></div>
+            <figcaption class="p11-banner__cap">
+              <span class="mono-kicker">LEADERSHIP &amp; GOVERNANCE</span>
+              <h2>PUBLIC LEADERSHIP <em>&amp; Policy.</em></h2>
+            </figcaption>
+          </figure>
+
+          <div class="p11-body">
+            <div class="p11-head-row">
+              <span class="mono-kicker mono-kicker--ink">EXECUTIVE, ORGANIZATIONAL &amp; STUDENT LEADERSHIP ROLES</span>
+              <span class="p11-span-tag">1981 &mdash; PRESENT</span>
+            </div>
+
+            <!-- Spacious 2-Column Editorial Grid of All 13 Leadership Roles -->
+            <ul class="org-grid">
+              <li class="is-active-role">
+                <div class="org-grid__top">
+                  <h3>Head, Health Vertical</h3>
+                  <span class="org-yr org-yr--live">2025 &ndash; CURRENT</span>
+                </div>
+                <p>All India Professionals&rsquo; Congress</p>
+              </li>
+
+              <li class="is-active-role">
+                <div class="org-grid__top">
+                  <h3>President</h3>
+                  <span class="org-yr org-yr--live">2020 &ndash; CURRENT</span>
+                </div>
+                <p>All India Professionals&rsquo; Congress</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Chairman, IMA-AMR Committee</h3>
+                  <span class="org-yr">KERALA STATE</span>
+                </div>
+                <p>Indian Medical Association, Kerala State</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Chairman, International Affairs</h3>
+                  <span class="org-yr">2023</span>
+                </div>
+                <p>Indian Medical Association</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>President</h3>
+                  <span class="org-yr">2019&ndash;21</span>
+                </div>
+                <p>Indo American Press Club, USA</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Governing Board Member</h3>
+                  <span class="org-yr">2016&ndash;18</span>
+                </div>
+                <p>Association of Kerala Medical Graduates</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Working Committee Member</h3>
+                  <span class="org-yr">1996&ndash;98</span>
+                </div>
+                <p>Indian Medical Association</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Founder Secretary</h3>
+                  <span class="org-yr">FOUNDER</span>
+                </div>
+                <p>Kerala Doctors&rsquo; Club</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Founder Secretary</h3>
+                  <span class="org-yr">FOUNDER</span>
+                </div>
+                <p>Doctors&rsquo; Village, Kerala</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Founder President</h3>
+                  <span class="org-yr">FOUNDER</span>
+                </div>
+                <p>Junior Doctors&rsquo; Association</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Member</h3>
+                  <span class="org-yr">1987&ndash;88</span>
+                </div>
+                <p>Kerala University Senate</p>
+              </li>
+
+              <li>
+                <div class="org-grid__top">
+                  <h3>Student Chairman</h3>
+                  <span class="org-yr">1986&ndash;88</span>
+                </div>
+                <p>Trivandrum Medical College, Kerala</p>
+              </li>
+
+              <li class="org-grid__wide">
+                <div class="org-grid__top">
+                  <h3>Student Chairman</h3>
+                  <span class="org-yr">1981&ndash;82</span>
+                </div>
+                <p>University College, Kerala</p>
+              </li>
+            </ul>
+
+            <!-- Separate Editorial Feature Section: Current Official Roles + Photo -->
+            <section class="p11-official-band" aria-label="Current Official Roles">
+              <figure class="p11-official-photo">
+                <img src="assets/dr-lal-official.jpg" alt="Dr. S.S. Lal in official public health leadership meeting" loading="lazy">
+              </figure>
+
+              <div class="p11-official-content">
+                <div class="p11-official-content__head">
+                  <span class="mono-kicker">CURRENT OFFICIAL ROLES</span>
+                  <span class="p11-official-gov">KERALA GOVERNMENT</span>
+                </div>
+
+                <div class="p11-official-list">
+                  <article class="p11-official-entry">
+                    <span class="p11-live-pill"><i aria-hidden="true"></i>ACTIVE</span>
+                    <h4>Member</h4>
+                    <p>Kerala State Planning Board</p>
+                  </article>
+
+                  <article class="p11-official-entry">
+                    <span class="p11-live-pill"><i aria-hidden="true"></i>ACTIVE</span>
+                    <h4>Chairman, High Power Committee</h4>
+                    <p>Kerala Health Department</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <!-- Separate Section: State & National Policy Committees -->
+            <section class="p11-policy-band" aria-label="State and National Policy Committees">
+              <div class="p11-policy-band__head">
+                <span class="mono-kicker mono-kicker--ink">STATE &amp; NATIONAL POLICY COMMITTEES</span>
+                <span class="p11-span-tag">KERALA STATE GOVERNMENT</span>
+              </div>
+
+              <div class="p11-policy-pair">
+                <div class="p11-policy-item">
+                  <strong>1999</strong>
+                  <p><span>Member</span> &mdash; Committee for Drafting State Health Policy, Kerala State Government</p>
+                </div>
+                <div class="p11-policy-item">
+                  <strong>1995&ndash;96</strong>
+                  <p><span>Member</span> &mdash; Health Policy Committee of Kerala State Government</p>
+                </div>
+              </div>
+            </section>
+
+            <footer class="mag-folio mag-folio--bone">
+              <span>ORGANIZATIONAL LEADERSHIP &amp; STATE POLICY</span>
+              <span class="mag-folio__num">11 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PAGE 12 — VERIFIED PROFILES & MINIMAL MAGAZINE BACK COVER
+             ============================================================ -->
+        <article class="dossier-page mag-dark p12-back" id="page-12" data-page="12"
+          data-title="Verified Profiles & Executive Contact" aria-label="Page 12: Verified Profiles and Contact">
+          <div class="mag-stamp mag-stamp--light" aria-hidden="true">DOSSIER &middot; END</div>
+
+          <div class="mag-pad p12-layout">
+            <header class="mag-topbar mag-topbar--dark">
+              <span>VERIFIED PROFILES</span>
+              <span>OFFICIAL PORTFOLIO</span>
+            </header>
+
+            <div class="p12-head">
+              <h2 class="mag-display">STAY<br><em>Connected.</em></h2>
+              <svg class="p12-loop" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path d="M4 47 C24 44, 48 34, 52 19 C55 9, 44 4, 36 10 C28 16, 29 31, 43 36 C59 42, 85 26, 108 11"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                <path d="M92 9 L110 10 L103 26" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Ultra-Clean Two-Column Connect Directory -->
+            <div class="p12-directory">
+              <!-- Column 1: Verified Web & Social Profiles -->
+              <section class="p12-dir-col" aria-label="Online Profiles">
+                <span class="p12-dir-label">ONLINE PROFILES</span>
+                <ul class="p12-clean-list">
+                  <li>
+                    <a href="https://drsslal.in/" target="_blank" rel="noopener noreferrer">
+                      <span class="p12-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <circle cx="10" cy="10" r="7.5" />
+                          <ellipse cx="10" cy="10" rx="3.4" ry="7.5" />
+                          <line x1="2.8" y1="10" x2="17.2" y2="10" />
+                        </svg>
+                      </span>
+                      <span class="p12-item-text">
+                        <strong>Official Website</strong>
+                        <small>drsslal.in</small>
+                      </span>
+                      <span class="p12-arr" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.linkedin.com/in/drsslal/" target="_blank" rel="noopener noreferrer">
+                      <span class="p12-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2.5" y="2.5" width="15" height="15" rx="3" />
+                          <line x1="6.5" y1="8.8" x2="6.5" y2="14" />
+                          <circle cx="6.5" cy="6.2" r="0.6" fill="currentColor" />
+                          <path d="M10 14v-3.1a2.1 2.1 0 0 1 4.2 0V14" />
+                        </svg>
+                      </span>
+                      <span class="p12-item-text">
+                        <strong>LinkedIn</strong>
+                        <small>linkedin.com/in/drsslal</small>
+                      </span>
+                      <span class="p12-arr" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.facebook.com/drsslal/" target="_blank" rel="noopener noreferrer">
+                      <span class="p12-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2.5" y="2.5" width="15" height="15" rx="3" />
+                          <path
+                            d="M11.6 17.5V11h2.1l.4-2.5h-2.5V7c0-.7.3-1.2 1.2-1.2h1.4V3.6c-.3 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H7V11h2.1v6.5" />
+                        </svg>
+                      </span>
+                      <span class="p12-item-text">
+                        <strong>Facebook</strong>
+                        <small>facebook.com/drsslal</small>
+                      </span>
+                      <span class="p12-arr" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- Column 2: Direct Email Addresses -->
+              <section class="p12-dir-col" aria-label="Direct Email">
+                <span class="p12-dir-label">DIRECT EMAIL</span>
+                <ul class="p12-clean-list">
+                  <li>
+                    <a href="mailto:drsslal@gmail.com">
+                      <span class="p12-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                          <polyline points="3.5 5.5 10 10.8 16.5 5.5" />
+                        </svg>
+                      </span>
+                      <span class="p12-item-text">
+                        <strong>Personal</strong>
+                        <small>drsslal@gmail.com</small>
+                      </span>
+                      <span class="p12-arr" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="mailto:drsslal@giph.in">
+                      <span class="p12-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                          <polyline points="3.5 5.5 10 10.8 16.5 5.5" />
+                        </svg>
+                      </span>
+                      <span class="p12-item-text">
+                        <strong>GIPH Academic</strong>
+                        <small>drsslal@giph.in</small>
+                      </span>
+                      <span class="p12-arr" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="mailto:drsslal@unlockinternational.org">
+                      <span class="p12-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                          <polyline points="3.5 5.5 10 10.8 16.5 5.5" />
+                        </svg>
+                      </span>
+                      <span class="p12-item-text">
+                        <strong>Unlock International</strong>
+                        <small>drsslal@unlockinternational.org</small>
+                      </span>
+                      <span class="p12-arr" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <!-- Minimal Executive Colophon -->
+            <section class="p12-colophon" aria-label="Executive Contact Details">
+              <div class="p12-identity">
+                <figure class="p12-avatar">
+                  <img src="assets/dr-lal-portrait-closeup.jpg" alt="Prof. Dr. S.S. Lal" loading="lazy">
+                </figure>
+                <div>
+                  <h3 class="p12-name">Prof. Dr. S.S. Lal</h3>
+                  <p class="p12-creds">MBBS, PhD, MBA, MPH, PGDM, PGDHRM</p>
+                  <p class="p12-tagline">Global Public Health Leader &amp; Senior Consultant &middot; Asia-Pacific
+                    Director, ReAct &middot; Consultant, UNOPS (Geneva)</p>
+                </div>
+              </div>
+
+              <div class="p12-contact">
+                <div>
+                  <span class="p12-contact__lbl">TELEPHONE</span>
+                  <p>India &nbsp;<a href="tel:+918547731121">+91 8547731121</a></p>
+                  <p>USA &nbsp;&nbsp;&nbsp;<a href="tel:+12023049926">+1 202 304 9926</a></p>
+                </div>
+                <div class="p12-contact__addr">
+                  <span class="p12-contact__lbl">OFFICES &amp; RESIDENCE</span>
+                  <p><strong>India:</strong> 4F Doctors&rsquo; Village, Anayara PO, Kerala, India 696029</p>
+                  <p><strong>USA:</strong> 2009 Westwood Forest Drive, Vienna, VA 22182, USA</p>
+                </div>
+              </div>
+            </section>
+
+            <footer class="mag-folio mag-folio--dark">
+              <span>DR. S.S. LAL &middot; DIGITAL DOSSIER</span>
+              <span class="mag-folio__num">12 / 12</span>
+            </footer>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Minimal Floating Dossier Control Dock (Preview Mode) -->
+    <nav class="dossier-dock" aria-label="Dossier controls">
+      <a class="dock-btn" id="btn-all-pages" href="index.html" aria-label="View all pages in scroll grid"
+        title="All Pages (2-up Scroll)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="5.5" height="6" rx="1" />
+          <rect x="11.5" y="3" width="5.5" height="6" rx="1" />
+          <rect x="3" y="11" width="5.5" height="6" rx="1" />
+          <rect x="11.5" y="11" width="5.5" height="6" rx="1" />
+        </svg>
+        <span class="dock-btn__label">Pages</span>
+      </a>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <button type="button" class="dock-btn" id="btn-toc" aria-label="Open table of contents" aria-haspopup="dialog"
+        title="Contents">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          aria-hidden="true">
+          <line x1="3" y1="5" x2="17" y2="5" />
+          <line x1="3" y1="10" x2="13" y2="10" />
+          <line x1="3" y1="15" x2="17" y2="15" />
+        </svg>
+        <span class="dock-btn__label">Index</span>
+      </button>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-pager" role="group" aria-label="Page navigation">
+        <button type="button" class="dock-btn dock-btn--icon" id="btn-prev" aria-label="Previous page"
+          title="Previous page (Left Arrow)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="12.5 4.5 7 10 12.5 15.5" />
+          </svg>
+        </button>
+
+        <span class="dock-counter" id="page-counter" aria-live="polite">
+          <span class="dock-counter__current" id="page-current">01</span>
+          <span class="dock-counter__sep">/</span>
+          <span class="dock-counter__total" id="page-total">12</span>
+        </span>
+
+        <button type="button" class="dock-btn dock-btn--icon" id="btn-next" aria-label="Next page"
+          title="Next page (Right Arrow)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="7.5 4.5 13 10 7.5 15.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-zoom" role="group" aria-label="Zoom controls">
+        <button type="button" class="dock-btn dock-btn--icon" id="btn-zoom-out" aria-label="Zoom out"
+          title="Zoom out (-)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true">
+            <line x1="5" y1="10" x2="15" y2="10" />
+          </svg>
+        </button>
+
+        <button type="button" class="dock-btn dock-zoom__readout" id="btn-zoom-reset" aria-label="Reset zoom to 100%"
+          title="Reset zoom (0)">100%</button>
+
+        <button type="button" class="dock-btn dock-btn--icon" id="btn-zoom-in" aria-label="Zoom in"
+          title="Zoom in (+)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true">
+            <line x1="10" y1="5" x2="10" y2="15" />
+            <line x1="5" y1="10" x2="15" y2="10" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <button type="button" class="dock-btn dock-btn--icon" id="btn-fullscreen" aria-label="Toggle fullscreen"
+        title="Fullscreen (F)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polyline points="7 3.5 3.5 3.5 3.5 7" />
+          <polyline points="13 3.5 16.5 3.5 16.5 7" />
+          <polyline points="16.5 13 16.5 16.5 13 16.5" />
+          <polyline points="3.5 13 3.5 16.5 7 16.5" />
+        </svg>
+      </button>
+
+      <button type="button" class="dock-btn dock-btn--icon" id="btn-print" aria-label="Print or save as PDF"
+        title="Print / Save A4 PDF">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 7V3.5h10V7" />
+          <rect x="3" y="7" width="14" height="7" rx="1.5" />
+          <path d="M5.5 12h9v4.5h-9z" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Table of Contents Dialog -->
+    <dialog class="toc-dialog" id="toc-dialog" aria-labelledby="toc-heading">
+      <div class="toc-dialog__inner">
+        <header class="toc-dialog__header">
+          <div>
+            <p class="toc-dialog__eyebrow">EDITORIAL DOSSIER &middot; 12 PAGES</p>
+            <h2 class="toc-dialog__title" id="toc-heading">Dr. S.S. Lal</h2>
+          </div>
+          <button type="button" class="toc-close" id="btn-toc-close" aria-label="Close contents">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              aria-hidden="true">
+              <line x1="5" y1="5" x2="15" y2="15" />
+              <line x1="15" y1="5" x2="5" y2="15" />
+            </svg>
+          </button>
+        </header>
+
+        <ol class="toc-list" id="toc-list"></ol>
+      </div>
+    </dialog>
+
+    <div class="dossier-toast" id="dossier-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="dossier.js" defer></script>
+</body>
+
+</html>
