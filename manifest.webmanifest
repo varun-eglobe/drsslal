@@ -1,0 +1,23 @@
+{
+  "name": "Dr. S.S. Lal — Digital Dossier",
+  "short_name": "Dr. S.S. Lal",
+  "description": "Editorial Digital Dossier of Prof. Dr. S.S. Lal — Global Public Health Leader & Senior Consultant.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1c1c1c",
+  "theme_color": "#1c1c1c",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
