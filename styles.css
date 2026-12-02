@@ -3548,7 +3548,9 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   #btn-overview-print,
-  #btn-print {
+  #btn-print,
+  #btn-fullscreen,
+  .dock-zoom + .dock-divider {
     display: none;
   }
 
