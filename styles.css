@@ -3585,6 +3585,8 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   #btn-overview-print,
+  #btn-open-preview,
+  .page-preview-pill,
   #btn-print,
   #btn-fullscreen,
   .dock-zoom + .dock-divider {
@@ -3593,14 +3595,6 @@ html[data-mode="preview"] .dossier-page.is-active {
 
   .p12-vcard-wrap {
     display: block;
-  }
-
-  #btn-open-preview span {
-    display: none;
-  }
-
-  #btn-open-preview {
-    padding: 0.48rem 0.65rem;
   }
 }
 
