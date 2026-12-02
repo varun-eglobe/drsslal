@@ -3665,13 +3665,15 @@ html[data-mode="preview"] .dossier-page.is-active {
    Responsive Mobile & Tablet Breakpoints
    ========================================================================== */
 
-@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+@media (max-width: 760px),
+(hover: none) and (pointer: coarse) {
+
   #btn-overview-print,
   #btn-open-preview,
   .page-preview-pill,
   #btn-print,
   #btn-fullscreen,
-  .dock-zoom + .dock-divider {
+  .dock-zoom+.dock-divider {
     display: none;
   }
 
@@ -3789,80 +3791,82 @@ html[data-mode="preview"] .dossier-page.is-active {
   .toc-dialog,
   .dossier-toast,
   .skip-link,
-  .folio-back-btn {
-    display: none !important;
-  }
 
-  .folio-print-only {
-    display: inline !important;
-  }
+    .folio-back-btn,
+    .p12-vcard-wrap {
+      display: none !important;
+    }
 
-  .dossier-app {
-    width: 210mm !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: none !important;
-    display: block !important;
-  }
+    .folio-print-only {
+      display: inline !important;
+    }
 
-  .dossier-stage {
-    display: block !important;
-    width: 210mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+    .dossier-app {
+      width: 210mm !important;
+      min-height: 0 !important;
+      height: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: none !important;
+      display: block !important;
+    }
 
-  .dossier-book {
-    display: block !important;
-    width: 210mm !important;
-    max-width: 210mm !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-  }
+    .dossier-stage {
+      display: block !important;
+      width: 210mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
-  .dossier-page {
-    position: relative !important;
-    inset: auto !important;
-    width: 210mm !important;
-    height: 296.8mm !important;
-    max-height: 296.8mm !important;
-    overflow: hidden !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-    break-after: page !important;
-    page-break-after: always !important;
-  }
+    .dossier-book {
+      display: block !important;
+      width: 210mm !important;
+      max-width: 210mm !important;
+      height: auto !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
 
-  .dossier-page:last-child {
-    break-after: auto !important;
-    page-break-after: auto !important;
-  }
+    .dossier-page {
+      position: relative !important;
+      inset: auto !important;
+      width: 210mm !important;
+      height: 296.8mm !important;
+      max-height: 296.8mm !important;
+      overflow: hidden !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-after: page !important;
+      page-break-after: always !important;
+    }
 
-  .cover-stamp,
-  .cover-portrait,
-  .cover-header,
-  .cover-domains li,
-  .cover-tagline,
-  .cover-cta,
-  .cover-cta__arrow .arrow-loop,
-  .cover-cta__arrow .arrow-head {
-    animation: none !important;
-    opacity: 1 !important;
-    stroke-dashoffset: 0 !important;
-  }
+    .dossier-page:last-child {
+      break-after: auto !important;
+      page-break-after: auto !important;
+    }
 
-  .cover-portrait {
-    transform: translateX(-50.8%) !important;
+    .cover-stamp,
+    .cover-portrait,
+    .cover-header,
+    .cover-domains li,
+    .cover-tagline,
+    .cover-cta,
+    .cover-cta__arrow .arrow-loop,
+    .cover-cta__arrow .arrow-head {
+      animation: none !important;
+      opacity: 1 !important;
+      stroke-dashoffset: 0 !important;
+    }
+
+    .cover-portrait {
+      transform: translateX(-50.8%) !important;
+    }
   }
-}
