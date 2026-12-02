@@ -76,7 +76,17 @@
         <article class="dossier-page dossier-page--cover is-active" id="page-1" data-page="1"
           data-title="Cover — Dr. S.S. Lal" aria-label="Page 1: Dossier Cover">
           <div class="cover-surface" aria-hidden="true"></div>
+          <div class="cover-collage" aria-hidden="true"></div>
           <div class="cover-world" aria-hidden="true"></div>
+          <svg class="cover-motif" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <circle cx="240" cy="145" r="118" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 6" />
+            <circle cx="240" cy="145" r="168" stroke="currentColor" stroke-width="0.6" opacity="0.55" />
+            <ellipse cx="240" cy="145" rx="168" ry="62" transform="rotate(-18 240 145)" stroke="currentColor"
+              stroke-width="0.6" stroke-dasharray="2 5" opacity="0.5" />
+            <circle cx="155" cy="61" r="2.6" fill="currentColor" opacity="0.8" />
+            <circle cx="352" cy="182" r="2.2" fill="currentColor" opacity="0.65" />
+          </svg>
+          <div class="cover-dots" aria-hidden="true"></div>
           <div class="cover-frame" aria-hidden="true"></div>
           <div class="cover-stamp" aria-hidden="true">DOSSIER</div>
 
@@ -205,6 +215,23 @@
                 </p>
               </div>
             </div>
+
+            <section class="p2-logos" aria-label="Global Institutions and Partnerships">
+              <div class="p2-logos__grid">
+                <div class="p2-logo-item" title="World Health Organization">
+                  <img src="assets/logo-who.svg" alt="World Health Organization (WHO)" loading="lazy">
+                </div>
+                <div class="p2-logo-item" title="United Nations Environment Programme">
+                  <img src="assets/logo-unep.svg" alt="United Nations Environment Programme (UNEP)" loading="lazy">
+                </div>
+                <div class="p2-logo-item" title="The World Bank">
+                  <img src="assets/logo-worldbank.svg" alt="The World Bank" loading="lazy">
+                </div>
+                <div class="p2-logo-item" title="The Global Fund">
+                  <img src="assets/logo-globalfund.svg" alt="The Global Fund" loading="lazy">
+                </div>
+              </div>
+            </section>
 
             <footer class="mag-folio mag-folio--dark">
               <span>DR. S.S. LAL &middot; PROFILE &amp; BIOGRAPHY</span>
@@ -509,112 +536,101 @@
               </p>
             </div>
 
-            <!-- Centerpiece Doctoral Charter Plate (PhD · University of Leiden) -->
-            <section class="p5-charter" aria-label="Doctoral Qualification">
-              <div class="p5-charter__inner">
-                <div class="p5-charter__left">
-                  <span class="p5-charter__badge">DOCTORATE &middot; AWARDED MAY 2019</span>
-                  <div class="p5-charter__deg">
-                    <strong>PhD</strong>
-                    <div>
-                      <h3>Health Policy</h3>
-                      <p>University of Leiden, Netherlands</p>
-                    </div>
-                  </div>
+            <!-- Chronological Academic Timeline (2019 -> 1982) -->
+            <ol class="p5-timeline" aria-label="Academic and Professional Timeline">
+              <li class="p5-tl-item p5-tl-item--lead">
+                <div class="p5-tl-year">
+                  <strong>2019</strong>
                 </div>
-
-                <!-- Minimal Architectural Academic Crest / Mortarboard SVG -->
-                <div class="p5-charter__crest" aria-hidden="true">
-                  <svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <circle cx="44" cy="44" r="40" stroke-dasharray="3 4" opacity="0.45" />
-                    <circle cx="44" cy="44" r="33" opacity="0.28" />
-                    <!-- Clean Mortarboard -->
-                    <polygon points="44,25 68,36 44,47 20,36" stroke-width="2" />
-                    <path d="M29 41v12c0 4.2 6.7 7.5 15 7.5s15-3.3 15-7.5V41" stroke-width="1.9" />
-                    <path d="M68 36v14" stroke-width="1.8" />
-                    <circle cx="68" cy="52" r="2.2" fill="currentColor" />
-                  </svg>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">PhD</strong>
+                    <span class="p5-tl-badge">DOCTORATE</span>
+                  </div>
+                  <h3>Health Policy</h3>
+                  <p>University of Leiden, Netherlands</p>
                 </div>
-              </div>
-            </section>
+              </li>
 
-            <!-- Discipline Group 1: Clinical Medicine & Public Health -->
-            <section class="p5-group" aria-label="Clinical Medicine and Public Health Degrees">
-              <div class="p5-group__head">
-                <span class="p5-group__label">CLINICAL MEDICINE &amp; PUBLIC HEALTH</span>
-                <span class="p5-group__rule" aria-hidden="true"></span>
-              </div>
-
-              <div class="p5-grid-two">
-                <article class="acad-card">
-                  <div class="acad-card__top">
-                    <span class="acad-abbr">MBBS</span>
-                    <span class="acad-yr">1990</span>
-                  </div>
-                  <h3>Medicine</h3>
-                  <p>Trivandrum Medical College, India</p>
-                </article>
-
-                <article class="acad-card">
-                  <div class="acad-card__top">
-                    <span class="acad-abbr">MPH</span>
-                    <span class="acad-yr">1998</span>
-                  </div>
-                  <h3>Master of Public Health</h3>
-                  <p>SCT Institute for Medical Sciences and Technology, India</p>
-                </article>
-              </div>
-            </section>
-
-            <!-- Discipline Group 2: Management & Administration -->
-            <section class="p5-group" aria-label="Management and Administration Qualifications">
-              <div class="p5-group__head">
-                <span class="p5-group__label">MANAGEMENT &amp; EXECUTIVE ADMINISTRATION</span>
-                <span class="p5-group__rule" aria-hidden="true"></span>
-              </div>
-
-              <div class="p5-grid-three">
-                <article class="acad-card acad-card--compact">
-                  <div class="acad-card__top">
-                    <span class="acad-abbr acad-abbr--md">MBA</span>
-                    <span class="acad-yr">2010</span>
+              <li class="p5-tl-item">
+                <div class="p5-tl-year"><strong>2010</strong></div>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">MBA</strong>
+                    <span class="p5-tl-tag">MANAGEMENT</span>
                   </div>
                   <h3>Master of Business Administration</h3>
                   <p>IGNOU, New Delhi, India</p>
-                </article>
+                </div>
+              </li>
 
-                <article class="acad-card acad-card--compact">
-                  <div class="acad-card__top">
-                    <span class="acad-abbr acad-abbr--md">PGDM</span>
-                    <span class="acad-yr">1997</span>
+              <li class="p5-tl-item">
+                <div class="p5-tl-year"><strong>1998</strong></div>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">MPH</strong>
+                    <span class="p5-tl-tag">PUBLIC HEALTH</span>
                   </div>
-                  <h3>Post Graduate Diploma in Management</h3>
-                  <p>IGNOU, India</p>
-                </article>
+                  <h3>Master of Public Health</h3>
+                  <p>SCT Institute for Medical Sciences and Technology, India</p>
+                </div>
+              </li>
 
-                <article class="acad-card acad-card--compact">
-                  <div class="acad-card__top">
-                    <span class="acad-abbr acad-abbr--md">PGDHRM</span>
-                    <span class="acad-yr">1998</span>
+              <li class="p5-tl-item">
+                <div class="p5-tl-year"><strong>1998</strong></div>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">PGDHRM</strong>
+                    <span class="p5-tl-tag">HR MANAGEMENT</span>
                   </div>
                   <h3>Post Graduate Diploma in HR Management</h3>
                   <p>IGNOU, India</p>
-                </article>
-              </div>
-            </section>
-
-            <!-- Scientific Foundation Strip (B.Sc 1982) -->
-            <section class="p5-foundation" aria-label="Undergraduate Scientific Foundation">
-              <div class="p5-foundation__row">
-                <span class="p5-foundation__tag">UNDERGRADUATE FOUNDATION</span>
-                <div class="p5-foundation__main">
-                  <strong>B.Sc</strong>
-                  <span>Bachelor Degree in Chemistry &middot; <em>India</em></span>
                 </div>
-                <span class="acad-yr">1982</span>
-              </div>
-            </section>
+              </li>
+
+              <li class="p5-tl-item">
+                <div class="p5-tl-year"><strong>1997</strong></div>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">PGDM</strong>
+                    <span class="p5-tl-tag">MANAGEMENT</span>
+                  </div>
+                  <h3>Post Graduate Diploma in Management</h3>
+                  <p>IGNOU, India</p>
+                </div>
+              </li>
+
+              <li class="p5-tl-item">
+                <div class="p5-tl-year"><strong>1990</strong></div>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">MBBS</strong>
+                    <span class="p5-tl-tag">CLINICAL MEDICINE</span>
+                  </div>
+                  <h3>Medicine</h3>
+                  <p>Trivandrum Medical College, India</p>
+                </div>
+              </li>
+
+              <li class="p5-tl-item">
+                <div class="p5-tl-year"><strong>1982</strong></div>
+                <div class="p5-tl-axis" aria-hidden="true"><span class="p5-tl-dot"></span></div>
+                <div class="p5-tl-card">
+                  <div class="p5-tl-card__head">
+                    <strong class="p5-tl-deg">B.Sc</strong>
+                    <span class="p5-tl-tag">UNDERGRADUATE FOUNDATION</span>
+                  </div>
+                  <h3>Bachelor Degree in Chemistry</h3>
+                  <p>India</p>
+                </div>
+              </li>
+            </ol>
 
             <footer class="mag-folio mag-folio--dark">
               <span>ACADEMIC &amp; PROFESSIONAL QUALIFICATIONS</span>
@@ -1375,7 +1391,7 @@
              ============================================================ -->
         <article class="dossier-page mag-dark p12-back" id="page-12" data-page="12"
           data-title="Verified Profiles & Executive Contact" aria-label="Page 12: Verified Profiles and Contact">
-          <div class="mag-stamp mag-stamp--light" aria-hidden="true">DOSSIER &middot; END</div>
+          <div class="mag-stamp mag-stamp--light" aria-hidden="true">DOSSIER</div>
 
           <div class="mag-pad p12-layout">
             <header class="mag-topbar mag-topbar--dark">

@@ -382,6 +382,24 @@ html[data-mode="preview"] .dossier-page.is-active {
     linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0%, transparent 2.4%, transparent 98.2%, rgba(0, 0, 0, 0.28) 100%);
 }
 
+.cover-collage {
+  position: absolute;
+  right: -2cqw;
+  bottom: 0;
+  width: 82cqw;
+  height: 74cqw;
+  z-index: 1;
+  pointer-events: none;
+  background: url("assets/cover-collage.jpg") no-repeat center bottom / cover;
+  opacity: 0.24;
+  filter: sepia(0.72) saturate(1.25) contrast(1.18) brightness(0.76);
+  mix-blend-mode: luminosity;
+  -webkit-mask-image:
+    radial-gradient(ellipse 80% 78% at 62% 58%, #000 24%, rgba(0, 0, 0, 0.58) 56%, transparent 88%);
+  mask-image:
+    radial-gradient(ellipse 80% 78% at 62% 58%, #000 24%, rgba(0, 0, 0, 0.58) 56%, transparent 88%);
+}
+
 .cover-world {
   position: absolute;
   top: 5.5cqw;
@@ -397,6 +415,34 @@ html[data-mode="preview"] .dossier-page.is-active {
   -webkit-mask-image: radial-gradient(ellipse 75% 75% at 55% 48%, #000 35%, transparent 100%);
 }
 
+.cover-motif {
+  position: absolute;
+  top: 2cqw;
+  right: -4cqw;
+  width: 60cqw;
+  height: 60cqw;
+  z-index: 1;
+  color: rgba(243, 194, 72, 0.22);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 58% 38%, #000 32%, transparent 78%);
+  mask-image: radial-gradient(circle at 58% 38%, #000 32%, transparent 78%);
+}
+
+.cover-dots {
+  position: absolute;
+  right: 4.5cqw;
+  bottom: 5.5cqw;
+  width: 24cqw;
+  height: 22cqw;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(243, 194, 72, 0.24) 1px, transparent 1px);
+  background-size: 1.9cqw 1.9cqw;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 72%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 75% at 72% 72%, #000 10%, transparent 78%);
+}
+
 .cover-frame {
   position: absolute;
   inset: 3.1cqw 3.1cqw 3.1cqw 0;
@@ -405,6 +451,28 @@ html[data-mode="preview"] .dossier-page.is-active {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   pointer-events: none;
   z-index: 3;
+}
+
+.cover-frame::before,
+.cover-frame::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  pointer-events: none;
+}
+
+.cover-frame::before {
+  top: -1px;
+  border-top: 1.8px solid rgba(243, 194, 72, 0.62);
+  border-right: 1.8px solid rgba(243, 194, 72, 0.62);
+}
+
+.cover-frame::after {
+  bottom: -1px;
+  border-bottom: 1.8px solid rgba(243, 194, 72, 0.5);
+  border-right: 1.8px solid rgba(243, 194, 72, 0.5);
 }
 
 .cover-stamp {
@@ -808,7 +876,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p2-hero {
   position: relative;
-  height: 58cqw;
+  height: 52cqw;
   width: 100%;
   overflow: hidden;
   background: #101012;
@@ -859,7 +927,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p2-body {
   flex: 1;
-  padding: 2.6cqw 6.8cqw 4.8cqw;
+  padding: 2.2cqw 6.8cqw 4.4cqw;
   display: flex;
   flex-direction: column;
 }
@@ -868,8 +936,8 @@ html[data-mode="preview"] .dossier-page.is-active {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2.2cqw;
-  padding-bottom: 3cqw;
-  margin-bottom: 3.2cqw;
+  padding-bottom: 2.2cqw;
+  margin-bottom: 2.4cqw;
   border-bottom: 1px solid var(--hairline-dark);
 }
 
@@ -897,12 +965,12 @@ html[data-mode="preview"] .dossier-page.is-active {
 .p2-editorial {
   display: flex;
   flex-direction: column;
-  gap: 2.8cqw;
+  gap: 2.1cqw;
 }
 
 .p2-lead {
-  font-size: 2.15cqw;
-  line-height: 1.56;
+  font-size: 2.02cqw;
+  line-height: 1.52;
   color: #f0f0f2;
   padding-left: 2.4cqw;
   border-left: 0.4cqw solid var(--gold);
@@ -916,10 +984,52 @@ html[data-mode="preview"] .dossier-page.is-active {
 .p2-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3.6cqw;
-  font-size: 1.82cqw;
-  line-height: 1.66;
+  gap: 3.4cqw;
+  font-size: 1.72cqw;
+  line-height: 1.58;
   color: var(--ink-soft);
+}
+
+.p2-logos {
+  margin-top: auto;
+  padding-top: 2.2cqw;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.p2-logos__kicker {
+  font-family: var(--font-mono);
+  font-size: 1.42cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 1.5cqw;
+}
+
+.p2-logos__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4cqw;
+}
+
+.p2-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7.4cqw;
+  padding: 1.1cqw 1.4cqw;
+  border-radius: 0.85cqw;
+  background: #f2efe8;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.p2-logo-item img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 /* ==========================================================================
@@ -1358,229 +1468,200 @@ html[data-mode="preview"] .dossier-page.is-active {
   border-left: 0.3cqw solid rgba(243, 194, 72, 0.55);
 }
 
-/* Centerpiece Doctoral Charter Plate (PhD Â· University of Leiden) */
-.p5-charter {
-  padding: 0.85cqw;
-  border: 1px solid rgba(243, 194, 72, 0.45);
-  border-radius: 0.9cqw;
-  background: linear-gradient(135deg, rgba(243, 194, 72, 0.085) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(243, 194, 72, 0.04) 100%);
-  margin-bottom: 4.8cqw;
+/* Chronological Academic Timeline (2019 -> 1982) */
+.p5-timeline {
+  list-style: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.55cqw;
+  margin-bottom: 2cqw;
 }
 
-.p5-charter__inner {
+.p5-tl-item {
+  display: grid;
+  grid-template-columns: 11.5cqw 3.4cqw 1fr;
+  align-items: stretch;
+  position: relative;
+}
+
+.p5-tl-year {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 1.2cqw;
+  text-align: right;
+}
+
+.p5-tl-year span {
+  font-family: var(--font-mono);
+  font-size: 1.42cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.p5-tl-year strong {
+  font-family: var(--font-display);
+  font-size: 3.3cqw;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.p5-tl-item--lead .p5-tl-year strong {
+  font-size: 3.9cqw;
+  color: var(--gold);
+}
+
+.p5-tl-axis {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 3cqw;
-  padding: 2.6cqw 3.2cqw;
-  border: 1px solid rgba(243, 194, 72, 0.22);
-  border-radius: 0.55cqw;
+  justify-content: center;
 }
 
-.p5-charter__badge {
+.p5-tl-axis::before {
+  content: "";
+  position: absolute;
+  top: -1.1cqw;
+  bottom: -1.1cqw;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(243, 194, 72, 0.52) 0%, rgba(255, 255, 255, 0.16) 100%);
+}
+
+.p5-tl-item:first-child .p5-tl-axis::before {
+  top: 50%;
+}
+
+.p5-tl-item:last-child .p5-tl-axis::before {
+  bottom: 50%;
+}
+
+.p5-tl-dot {
+  position: relative;
+  z-index: 2;
+  width: 1.35cqw;
+  height: 1.35cqw;
+  border-radius: 50%;
+  background: #1c1c1e;
+  border: 0.32cqw solid var(--gold);
+  box-shadow: 0 0 0 0.35cqw rgba(243, 194, 72, 0.14);
+}
+
+.p5-tl-item--lead .p5-tl-dot {
+  width: 1.75cqw;
+  height: 1.75cqw;
+  background: var(--gold);
+  border-color: #161618;
+  box-shadow: 0 0 0 0.45cqw rgba(243, 194, 72, 0.35);
+}
+
+.p5-tl-card {
+  margin-left: 1.4cqw;
+  padding: 1.35cqw 0.4cqw;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: 20.5cqw 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 2.2cqw;
+  row-gap: 0.3cqw;
+  align-items: baseline;
+}
+
+.p5-tl-item:last-child .p5-tl-card {
+  border-bottom: none;
+}
+
+.p5-tl-item--lead .p5-tl-card {
+  padding: 1.65cqw 0.4cqw 1.85cqw;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(243, 194, 72, 0.28);
+}
+
+.p5-tl-card__head {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 12.5cqw;
+  gap: 0.45cqw;
+}
+
+.p5-tl-deg {
+  font-family: var(--font-display);
+  font-size: 3.8cqw;
+  font-weight: 700;
+  line-height: 0.88;
+  color: #ffffff;
+}
+
+.p5-tl-item--lead .p5-tl-deg {
+  font-size: 5.4cqw;
+  color: var(--gold);
+}
+
+.p5-tl-badge {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 1.42cqw;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   background: var(--gold);
   color: #161618;
-  padding: 0.36cqw 1cqw;
+  padding: 0.25cqw 0.85cqw;
   border-radius: 999px;
-  margin-bottom: 1.4cqw;
 }
 
-.p5-charter__deg {
-  display: flex;
-  align-items: baseline;
-  gap: 2.8cqw;
-}
-
-.p5-charter__deg strong {
-  font-family: var(--font-display);
-  font-size: 9.6cqw;
-  font-weight: 700;
-  line-height: 0.8;
+.p5-tl-tag {
+  font-family: var(--font-mono);
+  font-size: 1.42cqw;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--gold);
-  letter-spacing: -0.01em;
+  opacity: 0.88;
 }
 
-.p5-charter__deg h3 {
+.p5-tl-card h3 {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 2.05cqw;
+  font-weight: 600;
+  line-height: 1.24;
+  color: #f4f4f6;
+}
+
+.p5-tl-item--lead .p5-tl-card h3 {
   font-family: var(--font-editorial);
   font-style: italic;
   font-weight: 400;
-  font-size: 4.9cqw;
-  line-height: 1;
+  font-size: 3.5cqw;
+  line-height: 1.05;
   color: #ffffff;
-  margin-bottom: 0.65cqw;
 }
 
-.p5-charter__deg p {
-  font-family: var(--font-mono);
-  font-size: 1.56cqw;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
-}
-
-.p5-charter__crest {
-  width: 14.5cqw;
-  height: 14.5cqw;
-  color: var(--gold);
-  flex-shrink: 0;
-  opacity: 0.92;
-}
-
-.p5-charter__crest svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Academic Discipline Groups */
-.p5-group {
-  margin-bottom: 4.6cqw;
-}
-
-.p5-group__head {
-  display: flex;
-  align-items: center;
-  gap: 1.8cqw;
-  margin-bottom: 2.1cqw;
-}
-
-.p5-group__label {
+.p5-tl-card p {
+  grid-column: 2;
+  grid-row: 2;
   font-family: var(--font-mono);
   font-size: 1.48cqw;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  white-space: nowrap;
-}
-
-.p5-group__rule {
-  flex: 1;
-  height: 1px;
-  background: var(--hairline-dark);
-}
-
-.p5-grid-two {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 3.8cqw;
-}
-
-.p5-grid-three {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3.2cqw;
-}
-
-.acad-card {
-  padding: 2cqw 2.2cqw 1.9cqw;
-  background: rgba(255, 255, 255, 0.032);
-  border-top: 0.35cqw solid var(--gold);
-  border-radius: 0 0 0.7cqw 0.7cqw;
-}
-
-.acad-card--compact {
-  padding: 1.8cqw 0 0;
-  background: transparent;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 0;
-}
-
-.acad-card__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1cqw;
-  margin-bottom: 0.95cqw;
-}
-
-.acad-abbr {
-  font-family: var(--font-display);
-  font-size: 5.4cqw;
-  font-weight: 700;
-  line-height: 0.86;
-  color: #ffffff;
-}
-
-.acad-abbr--md {
-  font-size: 4.3cqw;
-  color: var(--gold);
-}
-
-.acad-yr {
-  font-family: var(--font-mono);
-  font-size: 1.48cqw;
-  font-weight: 600;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-}
-
-.acad-card h3 {
-  font-size: 1.92cqw;
-  font-weight: 600;
-  line-height: 1.28;
-  color: #f0f0f4;
-  margin-bottom: 0.45cqw;
-}
-
-.acad-card--compact h3 {
-  font-size: 1.74cqw;
-}
-
-.acad-card p {
-  font-size: 1.56cqw;
-  line-height: 1.44;
+  line-height: 1.35;
   color: var(--ink-muted);
 }
 
-/* Undergraduate Foundation Strip */
-.p5-foundation {
-  margin-top: auto;
-  margin-bottom: 2.8cqw;
-}
-
-.p5-foundation__row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: 2.6cqw;
-  padding: 2.1cqw 2.4cqw;
-  border-top: 1px solid var(--hairline-dark);
-  border-bottom: 1px solid var(--hairline-dark);
-  background: rgba(255, 255, 255, 0.022);
-}
-
-.p5-foundation__tag {
-  font-family: var(--font-mono);
-  font-size: 1.42cqw;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-}
-
-.p5-foundation__main {
-  display: flex;
-  align-items: baseline;
-  gap: 1.8cqw;
-}
-
-.p5-foundation__main strong {
-  font-family: var(--font-display);
-  font-size: 3.4cqw;
-  font-weight: 700;
-  line-height: 0.9;
-  color: #ffffff;
-}
-
-.p5-foundation__main span {
-  font-size: 1.74cqw;
+.p5-tl-item--lead .p5-tl-card p {
   color: var(--ink-soft);
-}
-
-.p5-foundation__main em {
-  font-style: normal;
-  color: var(--ink-muted);
 }
 
 /* ==========================================================================
