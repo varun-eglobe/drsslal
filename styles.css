@@ -5,7 +5,7 @@
 
 :root {
   /* Cover & Dark Editorial Palette */
-  --studio-bg: #0c0d0f;
+  --studio-bg: #434855;
   --studio-glow: rgba(243, 194, 72, 0.055);
   --charcoal: #1c1c1c;
   --charcoal-deep: #151517;
@@ -95,7 +95,7 @@ body {
   align-items: center;
   background:
     radial-gradient(ellipse 65% 55% at 50% 25%, var(--studio-glow), transparent 72%),
-    linear-gradient(180deg, #111215 0%, #090a0c 100%);
+    linear-gradient(180deg, #35373d 0%, #27292e 100%);
   position: relative;
 }
 
@@ -204,11 +204,9 @@ body {
 /* DEFAULT SCROLL VIEW: 2 Exact ISO A4 Pages Per Row Fitting Viewport Height & Width */
 .dossier-book {
   --spread-gap: clamp(1rem, 1.8vw, 1.75rem);
-  --spread-page-w: min(
-    calc((100vw - 4.5rem) / 2),
-    calc((100dvh - 6.25rem) * 210 / 297),
-    660px
-  );
+  --spread-page-w: min(calc((100vw - 4.5rem) / 2),
+      calc((100dvh - 6.25rem) * 210 / 297),
+      660px);
   display: grid;
   grid-template-columns: repeat(2, var(--spread-page-w));
   gap: var(--spread-gap);
@@ -1309,7 +1307,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p5-stage {
   background: radial-gradient(circle at 82% 28%, rgba(243, 194, 72, 0.08) 0%, transparent 46%),
-              linear-gradient(155deg, #202022 0%, #1a1a1c 56%, #151517 100%);
+    linear-gradient(155deg, #202022 0%, #1a1a1c 56%, #151517 100%);
 }
 
 .p5-watermark {
@@ -2406,7 +2404,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p10-stage {
   background: radial-gradient(circle at 75% 24%, rgba(243, 194, 72, 0.08) 0%, transparent 48%),
-              linear-gradient(155deg, #202022 0%, #1a1a1c 58%, #151517 100%);
+    linear-gradient(155deg, #202022 0%, #1a1a1c 58%, #151517 100%);
 }
 
 .p10-watermark {
@@ -3479,25 +3477,47 @@ html[data-mode="preview"] .dossier-page.is-active {
    ========================================================================== */
 
 @keyframes portraitEnter {
-  from { opacity: 0; transform: translateX(-54%); }
-  to { opacity: 1; transform: translateX(-50.8%); }
+  from {
+    opacity: 0;
+    transform: translateX(-54%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50.8%);
+  }
 }
 
 @keyframes riseIn {
-  from { opacity: 0; transform: translateY(1.4cqw); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(1.4cqw);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes drawStroke {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .cover-stamp,
   .cover-portrait,
   .cover-header,
@@ -3511,8 +3531,16 @@ html[data-mode="preview"] .dossier-page.is-active {
     stroke-dashoffset: 0 !important;
   }
 
-  .cover-portrait { transform: translateX(-50.8%); }
-  .dossier-page, .cover-cta, .cover-cta__arrow, .toc-dialog { transition: none !important; }
+  .cover-portrait {
+    transform: translateX(-50.8%);
+  }
+
+  .dossier-page,
+  .cover-cta,
+  .cover-cta__arrow,
+  .toc-dialog {
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
