@@ -1448,7 +1448,7 @@ html[data-mode="preview"] .dossier-page.is-active {
   gap: 3.4cqw;
   align-items: end;
   padding-right: 3cqw;
-  margin-bottom: 3.8cqw;
+  margin-bottom: 2.6cqw;
 }
 
 .p5-title {
@@ -1475,8 +1475,8 @@ html[data-mode="preview"] .dossier-page.is-active {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.55cqw;
-  margin-bottom: 2cqw;
+  gap: 0.9cqw;
+  margin-bottom: 1.4cqw;
 }
 
 .p5-tl-item {
@@ -1497,7 +1497,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p5-tl-year span {
   font-family: var(--font-mono);
-  font-size: 1.42cqw;
+  font-size: 1.56cqw;
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--gold);
@@ -1506,7 +1506,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p5-tl-year strong {
   font-family: var(--font-display);
-  font-size: 3.3cqw;
+  font-size: 3.6cqw;
   font-weight: 700;
   line-height: 0.95;
   color: var(--ink-soft);
@@ -1514,7 +1514,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 }
 
 .p5-tl-item--lead .p5-tl-year strong {
-  font-size: 3.9cqw;
+  font-size: 4.2cqw;
   color: var(--gold);
 }
 
@@ -1565,15 +1565,15 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p5-tl-card {
   margin-left: 1.4cqw;
-  padding: 1.35cqw 0.4cqw;
+  padding: 1cqw 0.4cqw;
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: grid;
-  grid-template-columns: 20.5cqw 1fr;
+  grid-template-columns: 22.5cqw 1fr;
   grid-template-rows: auto auto;
   column-gap: 2.2cqw;
-  row-gap: 0.3cqw;
+  row-gap: 0.35cqw;
   align-items: baseline;
 }
 
@@ -1582,7 +1582,7 @@ html[data-mode="preview"] .dossier-page.is-active {
 }
 
 .p5-tl-item--lead .p5-tl-card {
-  padding: 1.65cqw 0.4cqw 1.85cqw;
+  padding: 1.25cqw 0.4cqw 1.45cqw;
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(243, 194, 72, 0.28);
@@ -1601,21 +1601,21 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p5-tl-deg {
   font-family: var(--font-display);
-  font-size: 3.8cqw;
+  font-size: 4.15cqw;
   font-weight: 700;
   line-height: 0.88;
   color: #ffffff;
 }
 
 .p5-tl-item--lead .p5-tl-deg {
-  font-size: 5.4cqw;
+  font-size: 5.7cqw;
   color: var(--gold);
 }
 
 .p5-tl-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 1.42cqw;
+  font-size: 1.52cqw;
   font-weight: 600;
   letter-spacing: 0.12em;
   background: var(--gold);
@@ -1626,19 +1626,19 @@ html[data-mode="preview"] .dossier-page.is-active {
 
 .p5-tl-tag {
   font-family: var(--font-mono);
-  font-size: 1.42cqw;
+  font-size: 1.58cqw;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--gold);
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
 .p5-tl-card h3 {
   grid-column: 2;
   grid-row: 1;
-  font-size: 2.05cqw;
+  font-size: 2.52cqw;
   font-weight: 600;
-  line-height: 1.24;
+  line-height: 1.22;
   color: #f4f4f6;
 }
 
@@ -1646,7 +1646,7 @@ html[data-mode="preview"] .dossier-page.is-active {
   font-family: var(--font-editorial);
   font-style: italic;
   font-weight: 400;
-  font-size: 3.5cqw;
+  font-size: 3.95cqw;
   line-height: 1.05;
   color: #ffffff;
 }
@@ -1654,14 +1654,15 @@ html[data-mode="preview"] .dossier-page.is-active {
 .p5-tl-card p {
   grid-column: 2;
   grid-row: 2;
-  font-family: var(--font-mono);
-  font-size: 1.48cqw;
-  line-height: 1.35;
-  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 1.96cqw;
+  line-height: 1.38;
+  color: var(--ink-soft);
 }
 
 .p5-tl-item--lead .p5-tl-card p {
-  color: var(--ink-soft);
+  font-size: 2.06cqw;
+  color: #e4e4e8;
 }
 
 /* ==========================================================================
