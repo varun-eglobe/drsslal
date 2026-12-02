@@ -39,17 +39,12 @@
     const vcardLines = [
       'BEGIN:VCARD',
       'VERSION:3.0',
-      'N:Lal;S.S.;;Prof. Dr.;MBBS\\, PhD\\, MBA\\, MPH\\, PGDM\\, PGDHRM',
+      'N:Lal;S.S.;;Prof. Dr.;',
       'FN:Prof. Dr. S.S. Lal',
-      'TITLE:Global Public Health Leader & Senior Consultant',
-      'ORG:Global Institute of Public Health;ReAct Asia-Pacific / UNOPS',
       'TEL;TYPE=CELL,VOICE:+918547731121',
       'TEL;TYPE=CELL,VOICE:+12023049926',
       'EMAIL;TYPE=INTERNET,PREF:drsslal@gmail.com',
-      'EMAIL;TYPE=INTERNET,WORK:drsslal@giph.in',
-      'EMAIL;TYPE=INTERNET,WORK:drsslal@unlockinternational.org',
       'URL:https://drsslal.in',
-      'URL;TYPE=LinkedIn:https://www.linkedin.com/in/drsslal/',
       "ADR;TYPE=HOME:;;4F Doctors' Village, Anayara PO;;Kerala;696029;India",
       'ADR;TYPE=WORK:;;2009 Westwood Forest Drive;Vienna;VA;22182;USA',
       'END:VCARD'
