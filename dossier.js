@@ -19,6 +19,7 @@
   const btnZoomIn = document.getElementById('btn-zoom-in');
   const btnFullscreen = document.getElementById('btn-fullscreen');
   const btnPrint = document.getElementById('btn-print');
+  const btnOverviewShare = document.getElementById('btn-overview-share');
   const btnOverviewPrint = document.getElementById('btn-overview-print');
   const btnStartRounds = document.getElementById('btn-start-rounds');
   const elCurrent = document.getElementById('page-current');
@@ -99,6 +100,50 @@
     // Cover CTA smoothly scrolls to Page 02 in scroll overview
     btnStartRounds?.addEventListener('click', () => {
       pages[1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Copy dossier URL from overview header Share button
+    btnOverviewShare?.addEventListener('click', async () => {
+      const url = window.location.href;
+      let copied = false;
+
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const tmp = document.createElement('textarea');
+        tmp.value = url;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        tmp.remove();
+      }
+
+      if (copied) {
+        const label = btnOverviewShare.querySelector('span');
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(() => {
+            label.textContent = 'Share';
+          }, 1800);
+        }
+        showToast('Link copied to clipboard');
+      } else {
+        showToast('Unable to copy link');
+      }
     });
 
     // Print / Export A4 PDF from overview header
