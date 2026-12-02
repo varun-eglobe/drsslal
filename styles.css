@@ -3192,6 +3192,43 @@ html[data-mode="preview"] .dossier-page.is-active {
   border-bottom-color: var(--gold);
 }
 
+.p12-vcard-wrap {
+  display: none;
+  margin-top: 2.2cqw;
+}
+
+.p12-vcard-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 1.55cqw 2.8cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 194, 72, 0.55);
+  background: rgba(243, 194, 72, 0.14);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 1.58cqw;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.p12-vcard-btn svg {
+  width: 2.3cqw;
+  height: 2.3cqw;
+  flex-shrink: 0;
+}
+
+.p12-vcard-btn:hover,
+.p12-vcard-btn:focus-visible {
+  background: var(--gold);
+  color: #141416;
+  border-color: var(--gold);
+}
+
 /* ==========================================================================
    Floating Minimal Control Dock & TOC Dialog
    ========================================================================== */
@@ -3552,6 +3589,10 @@ html[data-mode="preview"] .dossier-page.is-active {
   #btn-fullscreen,
   .dock-zoom + .dock-divider {
     display: none;
+  }
+
+  .p12-vcard-wrap {
+    display: block;
   }
 
   #btn-open-preview span {

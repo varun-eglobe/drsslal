@@ -28,11 +28,46 @@
   const toastEl = document.getElementById('dossier-toast');
   const stageEl = document.getElementById('dossier-stage');
   const bookEl = document.querySelector('.dossier-book');
+  const btnSaveVcard = document.getElementById('btn-save-vcard');
 
   let currentIndex = 0;
   let toastTimer = null;
 
   const pad2 = (n) => String(n).padStart(2, '0');
+
+  function downloadVCard() {
+    const vcardLines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Lal;S.S.;;Prof. Dr.;MBBS\\, PhD\\, MBA\\, MPH\\, PGDM\\, PGDHRM',
+      'FN:Prof. Dr. S.S. Lal',
+      'TITLE:Global Public Health Leader & Senior Consultant',
+      'ORG:Global Institute of Public Health;ReAct Asia-Pacific / UNOPS',
+      'TEL;TYPE=CELL,VOICE:+918547731121',
+      'TEL;TYPE=CELL,VOICE:+12023049926',
+      'EMAIL;TYPE=INTERNET,PREF:drsslal@gmail.com',
+      'EMAIL;TYPE=INTERNET,WORK:drsslal@giph.in',
+      'EMAIL;TYPE=INTERNET,WORK:drsslal@unlockinternational.org',
+      'URL:https://drsslal.in',
+      'URL;TYPE=LinkedIn:https://www.linkedin.com/in/drsslal/',
+      "ADR;TYPE=HOME:;;4F Doctors' Village, Anayara PO;;Kerala;696029;India",
+      'ADR;TYPE=WORK:;;2009 Westwood Forest Drive;Vienna;VA;22182;USA',
+      'END:VCARD'
+    ].join('\r\n');
+
+    const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Dr_SS_Lal.vcf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Saved Dr_SS_Lal.vcf');
+  }
+
+  btnSaveVcard?.addEventListener('click', downloadVCard);
 
   function showToast(message) {
     if (!toastEl) return;
