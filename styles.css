@@ -3581,6 +3581,39 @@ html[data-mode="preview"] .dossier-page.is-active {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.share-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.share-section__head .share-section__label {
+  margin-bottom: 0;
+}
+
+.share-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #141416;
+  background: var(--gold);
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.share-status.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .share-section__label {
   font-family: var(--font-mono);
   font-size: 0.68rem;

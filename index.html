@@ -1742,7 +1742,10 @@
         </header>
 
         <section class="share-section" aria-label="Share Options">
-          <p class="share-section__label">SHARE</p>
+          <div class="share-section__head">
+            <p class="share-section__label">SHARE</p>
+            <span class="share-status" id="share-status" role="status" aria-live="polite" hidden></span>
+          </div>
           <div class="share-actions">
             <button type="button" class="share-action-btn share-action-btn--copy" id="btn-share-copy"
               aria-label="Copy link" title="Copy Link">

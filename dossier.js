@@ -37,6 +37,7 @@
   const btnShareQrDownload = document.getElementById('btn-share-qr-download');
   const shareQrBox = document.getElementById('share-qr-box');
   const shareUrlPreview = document.getElementById('share-url-preview');
+  const shareStatusEl = document.getElementById('share-status');
   const toastEl = document.getElementById('dossier-toast');
   const stageEl = document.getElementById('dossier-stage');
   const bookEl = document.querySelector('.dossier-book');
@@ -76,7 +77,25 @@
 
   btnSaveVcard?.addEventListener('click', downloadVCard);
 
+  let shareStatusTimer = null;
+
   function showToast(message) {
+    if (shareDialog?.open && shareStatusEl) {
+      clearTimeout(shareStatusTimer);
+      shareStatusEl.textContent = message;
+      shareStatusEl.hidden = false;
+      void shareStatusEl.offsetWidth;
+      shareStatusEl.classList.add('is-visible');
+
+      shareStatusTimer = setTimeout(() => {
+        shareStatusEl.classList.remove('is-visible');
+        shareStatusTimer = setTimeout(() => {
+          shareStatusEl.hidden = true;
+        }, 220);
+      }, 2200);
+      return;
+    }
+
     if (!toastEl) return;
     clearTimeout(toastTimer);
     toastEl.textContent = message;
