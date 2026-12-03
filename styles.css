@@ -115,9 +115,17 @@ body {
 
 .overview-bar__brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.9rem;
   min-width: 0;
+}
+
+.overview-bar__logo {
+  display: block;
+  height: 2.25rem;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .overview-bar__brand strong {
@@ -3868,12 +3876,18 @@ html[data-mode="preview"] .dossier-page.is-active {
 @media (max-width: 760px),
 (hover: none) and (pointer: coarse) {
 
-  #btn-overview-print,
   #btn-open-preview,
   .page-preview-pill,
-  #btn-print,
   #btn-fullscreen {
     display: none;
+  }
+
+  .overview-btn span {
+    display: none;
+  }
+
+  .overview-btn {
+    padding: 0.5rem 0.65rem;
   }
 
   .p12-vcard-wrap {
