@@ -556,6 +556,32 @@
     img.src = svgUrl;
   });
 
+  async function downloadPdfDirect(event) {
+    event.preventDefault();
+    const pdfPath = 'assets/Dr-SS-Lal-Digital-Dossier.pdf';
+    const fileName = 'Dr-SS-Lal-Digital-Dossier.pdf';
+    showToast('Preparing PDF download...');
+
+    try {
+      const res = await fetch(pdfPath);
+      if (!res.ok) throw new Error('PDF fetch failed');
+      const buf = await res.arrayBuffer();
+      // application/octet-stream forces iOS Safari / standalone PWA to download instead of navigating into inline PDF viewer
+      const blob = new Blob([buf], { type: 'application/octet-stream' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+      showToast('PDF download started');
+    } catch {
+      window.open(pdfPath, '_blank', 'noopener,noreferrer');
+    }
+  }
+
   /* ========================================================================
      SCROLL OVERVIEW MODE (Default: index.html)
      ======================================================================== */
@@ -583,10 +609,8 @@
       openShareDialog();
     }
 
-    // Direct PDF download feedback from overview header
-    btnOverviewPrint?.addEventListener('click', () => {
-      showToast('Downloading A4 PDF...');
-    });
+    // Direct PDF download from overview header
+    btnOverviewPrint?.addEventListener('click', downloadPdfDirect);
 
     return;
   }
@@ -888,10 +912,8 @@
 
   btnFullscreen?.addEventListener('click', toggleFullscreen);
 
-  // Direct PDF download feedback from dock
-  btnPrint?.addEventListener('click', () => {
-    showToast('Downloading A4 PDF...');
-  });
+  // Direct PDF download from dock
+  btnPrint?.addEventListener('click', downloadPdfDirect);
 
   // Keyboard Navigation & Zoom Shortcuts
   document.addEventListener('keydown', (event) => {
