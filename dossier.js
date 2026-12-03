@@ -26,6 +26,14 @@
   const elTotal = document.getElementById('page-total');
   const tocDialog = document.getElementById('toc-dialog');
   const tocList = document.getElementById('toc-list');
+  const shareDialog = document.getElementById('share-dialog');
+  const btnShareClose = document.getElementById('btn-share-close');
+  const btnShareCopy = document.getElementById('btn-share-copy');
+  const btnShareWhatsapp = document.getElementById('btn-share-whatsapp');
+  const btnShareInstagram = document.getElementById('btn-share-instagram');
+  const btnShareQrDownload = document.getElementById('btn-share-qr-download');
+  const shareQrBox = document.getElementById('share-qr-box');
+  const shareUrlPreview = document.getElementById('share-url-preview');
   const toastEl = document.getElementById('dossier-toast');
   const stageEl = document.getElementById('dossier-stage');
   const bookEl = document.querySelector('.dossier-book');
@@ -82,6 +90,448 @@
   }
 
   /* ========================================================================
+     SHARE & SELF-CONTAINED DYNAMIC QR CODE GENERATOR (ISO/IEC 18004, EC-M)
+     ======================================================================== */
+  const QR_SPEC_M = [
+    null,
+    { size: 21, total: 16, ec: 10, b1: 1, d1: 16, b2: 0, d2: 0, align: [], rem: 0 },
+    { size: 25, total: 28, ec: 16, b1: 1, d1: 28, b2: 0, d2: 0, align: [6, 18], rem: 7 },
+    { size: 29, total: 44, ec: 26, b1: 1, d1: 44, b2: 0, d2: 0, align: [6, 22], rem: 7 },
+    { size: 33, total: 64, ec: 18, b1: 2, d1: 32, b2: 0, d2: 0, align: [6, 26], rem: 7 },
+    { size: 37, total: 86, ec: 24, b1: 2, d1: 43, b2: 0, d2: 0, align: [6, 30], rem: 7 },
+    { size: 41, total: 108, ec: 16, b1: 4, d1: 27, b2: 0, d2: 0, align: [6, 34], rem: 7 },
+    { size: 45, total: 124, ec: 18, b1: 4, d1: 31, b2: 0, d2: 0, align: [6, 22, 38], rem: 0 },
+    { size: 49, total: 154, ec: 22, b1: 2, d1: 38, b2: 2, d2: 39, align: [6, 24, 42], rem: 0 },
+    { size: 53, total: 182, ec: 22, b1: 3, d1: 36, b2: 2, d2: 37, align: [6, 26, 46], rem: 0 },
+    { size: 57, total: 216, ec: 26, b1: 4, d1: 43, b2: 1, d2: 44, align: [6, 28, 50], rem: 0 }
+  ];
+
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  })();
+
+  function gfMul(a, b) {
+    return a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsComputeEc(data, ecLen) {
+    const gen = rsGeneratorPoly(ecLen);
+    const res = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      res.copyWithin(0, 1);
+      res[ecLen - 1] = 0;
+      for (let j = 0; j < ecLen; j++) {
+        res[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return res;
+  }
+
+  function bchFormatInfo(mask) {
+    const data = mask & 7; // EC-M = 00
+    let rem = data << 10;
+    for (let i = 4; i >= 0; i--) {
+      if (rem & (1 << (i + 10))) rem ^= 0x537 << i;
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function bchVersionInfo(ver) {
+    let rem = ver << 12;
+    for (let i = 5; i >= 0; i--) {
+      if (rem & (1 << (i + 12))) rem ^= 0x1f25 << i;
+    }
+    return (ver << 12) | rem;
+  }
+
+  function createQrMatrix(text) {
+    const bytes = new TextEncoder().encode(text);
+    let ver = 1;
+    while (ver <= 10) {
+      const cap = QR_SPEC_M[ver].total - (ver <= 9 ? 2 : 3);
+      if (bytes.length <= cap) break;
+      ver++;
+    }
+    if (ver > 10) {
+      throw new Error('URL too long for QR v10');
+    }
+
+    const spec = QR_SPEC_M[ver];
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+
+    // Byte mode (0100)
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (const b of bytes) pushBits(b, 8);
+
+    const maxBits = spec.total * 8;
+    pushBits(0, Math.min(4, maxBits - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    let padToggle = true;
+    while (bits.length < maxBits) {
+      pushBits(padToggle ? 0xec : 0x11, 8);
+      padToggle = !padToggle;
+    }
+
+    const rawBytes = new Uint8Array(spec.total);
+    for (let i = 0; i < spec.total; i++) {
+      let val = 0;
+      for (let b = 0; b < 8; b++) val = (val << 1) | bits[i * 8 + b];
+      rawBytes[i] = val;
+    }
+
+    // Split into blocks and compute RS EC
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < spec.b1; i++) {
+      const blk = rawBytes.slice(offset, offset + spec.d1);
+      offset += spec.d1;
+      dataBlocks.push(blk);
+      ecBlocks.push(rsComputeEc(blk, spec.ec));
+    }
+    for (let i = 0; i < spec.b2; i++) {
+      const blk = rawBytes.slice(offset, offset + spec.d2);
+      offset += spec.d2;
+      dataBlocks.push(blk);
+      ecBlocks.push(rsComputeEc(blk, spec.ec));
+    }
+
+    const codewords = [];
+    const maxDataLen = Math.max(spec.d1, spec.d2);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (const blk of dataBlocks) if (i < blk.length) codewords.push(blk[i]);
+    }
+    for (let i = 0; i < spec.ec; i++) {
+      for (const blk of ecBlocks) codewords.push(blk[i]);
+    }
+
+    const n = spec.size;
+    const base = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+    const isFunc = Array.from({ length: n }, () => new Uint8Array(n));
+
+    const setFunc = (r, c, v) => {
+      if (r < 0 || r >= n || c < 0 || c >= n) return;
+      base[r][c] = v ? 1 : 0;
+      isFunc[r][c] = 1;
+    };
+
+    const drawFinder = (top, left) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const dark =
+            inOuter &&
+            (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setFunc(top + r, left + c, dark);
+        }
+      }
+    };
+
+    drawFinder(0, 0);
+    drawFinder(0, n - 7);
+    drawFinder(n - 7, 0);
+
+    for (let i = 8; i < n - 8; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Alignment patterns
+    for (const r0 of spec.align) {
+      for (const c0 of spec.align) {
+        if ((r0 <= 8 && c0 <= 8) || (r0 <= 8 && c0 >= n - 9) || (r0 >= n - 9 && c0 <= 8)) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Reserve format areas + dark module
+    for (let i = 0; i <= 8; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, 0);
+      if (!isFunc[i][8]) setFunc(i, 8, 0);
+    }
+    for (let i = 0; i < 8; i++) {
+      if (!isFunc[8][n - 1 - i]) setFunc(8, n - 1 - i, 0);
+      if (!isFunc[n - 1 - i][8]) setFunc(n - 1 - i, 8, 0);
+    }
+    setFunc(n - 8, 8, 1);
+
+    // Version info for v7..10
+    if (ver >= 7) {
+      const vBits = bchVersionInfo(ver);
+      for (let i = 0; i < 18; i++) {
+        const bit = (vBits >> i) & 1;
+        const a = Math.floor(i / 3);
+        const b = i % 3;
+        setFunc(a, n - 11 + b, bit);
+        setFunc(n - 11 + b, a, bit);
+      }
+    }
+
+    // Place data bits in zig-zag
+    const dataBits = [];
+    for (const cw of codewords) {
+      for (let b = 7; b >= 0; b--) dataBits.push((cw >> b) & 1);
+    }
+    for (let i = 0; i < spec.rem; i++) dataBits.push(0);
+
+    let bitIdx = 0;
+    let upward = true;
+    for (let right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < n; step++) {
+        const r = upward ? n - 1 - step : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = right - dx;
+          if (!isFunc[r][c]) {
+            base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    const applyMaskAndFormat = (mask) => {
+      const m = base.map((row) => Int8Array.from(row));
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (isFunc[r][c]) continue;
+          let invert = false;
+          switch (mask) {
+            case 0: invert = (r + c) % 2 === 0; break;
+            case 1: invert = r % 2 === 0; break;
+            case 2: invert = c % 3 === 0; break;
+            case 3: invert = (r + c) % 3 === 0; break;
+            case 4: invert = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; break;
+            case 5: invert = ((r * c) % 2 + (r * c) % 3) === 0; break;
+            case 6: invert = (((r * c) % 2 + (r * c) % 3) % 2) === 0; break;
+            case 7: invert = (((r + c) % 2 + (r * c) % 3) % 2) === 0; break;
+          }
+          if (invert) m[r][c] ^= 1;
+        }
+      }
+
+      const fmt = bchFormatInfo(mask);
+      for (let i = 0; i <= 5; i++) m[8][i] = (fmt >> (14 - i)) & 1;
+      m[8][7] = (fmt >> 8) & 1;
+      m[8][8] = (fmt >> 7) & 1;
+      m[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i <= 14; i++) m[14 - i][8] = (fmt >> (14 - i)) & 1;
+
+      for (let i = 0; i < 8; i++) m[8][n - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) m[n - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      return m;
+    };
+
+    const scoreMatrix = (m) => {
+      let pen = 0;
+      for (let r = 0; r < n; r++) {
+        let run = 1;
+        for (let c = 1; c < n; c++) {
+          if (m[r][c] === m[r][c - 1]) {
+            run++;
+            if (run === 5) pen += 3;
+            else if (run > 5) pen += 1;
+          } else run = 1;
+        }
+      }
+      for (let c = 0; c < n; c++) {
+        let run = 1;
+        for (let r = 1; r < n; r++) {
+          if (m[r][c] === m[r - 1][c]) {
+            run++;
+            if (run === 5) pen += 3;
+            else if (run > 5) pen += 1;
+          } else run = 1;
+        }
+      }
+      for (let r = 0; r < n - 1; r++) {
+        for (let c = 0; c < n - 1; c++) {
+          const v = m[r][c];
+          if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) pen += 3;
+        }
+      }
+      return pen;
+    };
+
+    let bestMask = 0;
+    let bestScore = Infinity;
+    let bestMatrix = null;
+    for (let mask = 0; mask < 8; mask++) {
+      const candidate = applyMaskAndFormat(mask);
+      const s = scoreMatrix(candidate);
+      if (s < bestScore) {
+        bestScore = s;
+        bestMask = mask;
+        bestMatrix = candidate;
+      }
+    }
+    return bestMatrix;
+  }
+
+  function renderQrSvg(text) {
+    const matrix = createQrMatrix(text);
+    const n = matrix.length;
+    const paths = [];
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (matrix[r][c] === 1) {
+          paths.push(`M${c},${r}h1v1h-1z`);
+        }
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code for current URL"><rect width="${n}" height="${n}" fill="#ffffff"/><path d="${paths.join('')}" fill="#141518"/></svg>`;
+  }
+
+  async function copyUrlToClipboard(url) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        return true;
+      } catch {
+        // fallback below
+      }
+    }
+    const tmp = document.createElement('textarea');
+    tmp.value = url;
+    tmp.setAttribute('readonly', '');
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    tmp.remove();
+    return ok;
+  }
+
+  function openShareDialog() {
+    const url = window.location.href;
+    if (btnShareWhatsapp) {
+      const msg = `Prof. Dr. S.S. Lal — Digital Dossier\n${url}`;
+      btnShareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+    if (shareUrlPreview) {
+      shareUrlPreview.textContent = url;
+    }
+    if (shareQrBox) {
+      try {
+        shareQrBox.innerHTML = renderQrSvg(url);
+      } catch {
+        shareQrBox.textContent = 'QR unavailable for this URL length.';
+      }
+    }
+    shareDialog?.showModal();
+  }
+
+  btnShareClose?.addEventListener('click', () => shareDialog?.close());
+  shareDialog?.addEventListener('click', (event) => {
+    if (event.target === shareDialog) shareDialog.close();
+  });
+
+  btnShareCopy?.addEventListener('click', async () => {
+    const ok = await copyUrlToClipboard(window.location.href);
+    if (ok) {
+      const label = btnShareCopy.querySelector('span:last-child');
+      if (label) {
+        label.textContent = 'Copied!';
+        setTimeout(() => { label.textContent = 'Copy Link'; }, 1800);
+      }
+      showToast('Link copied to clipboard');
+    } else {
+      showToast('Unable to copy link');
+    }
+  });
+
+  btnShareInstagram?.addEventListener('click', async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Prof. Dr. S.S. Lal — Digital Dossier',
+          text: 'View the Digital Dossier of Prof. Dr. S.S. Lal',
+          url
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyUrlToClipboard(url);
+    showToast('Link copied — paste in Instagram');
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+  });
+
+  btnShareQrDownload?.addEventListener('click', () => {
+    const svgEl = shareQrBox?.querySelector('svg');
+    if (!svgEl) return;
+    const svgData = new XMLSerializer().serializeToString(svgEl);
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      const size = 512;
+      const pad = 40;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+      URL.revokeObjectURL(svgUrl);
+      canvas.toBlob((pngBlob) => {
+        if (!pngBlob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(pngBlob);
+        a.download = 'Dr_SS_Lal_Dossier_QR.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast('QR code downloaded');
+      }, 'image/png');
+    };
+    img.src = svgUrl;
+  });
+
+  /* ========================================================================
      SCROLL OVERVIEW MODE (Default: index.html)
      ======================================================================== */
   if (!isPreview) {
@@ -102,49 +552,11 @@
       pages[1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    // Copy dossier URL from overview header Share button
-    btnOverviewShare?.addEventListener('click', async () => {
-      const url = window.location.href;
-      let copied = false;
-
-      if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(url);
-          copied = true;
-        } catch {
-          copied = false;
-        }
-      }
-
-      if (!copied) {
-        const tmp = document.createElement('textarea');
-        tmp.value = url;
-        tmp.setAttribute('readonly', '');
-        tmp.style.position = 'fixed';
-        tmp.style.opacity = '0';
-        document.body.appendChild(tmp);
-        tmp.select();
-        try {
-          copied = document.execCommand('copy');
-        } catch {
-          copied = false;
-        }
-        tmp.remove();
-      }
-
-      if (copied) {
-        const label = btnOverviewShare.querySelector('span');
-        if (label) {
-          label.textContent = 'Copied';
-          setTimeout(() => {
-            label.textContent = 'Share';
-          }, 1800);
-        }
-        showToast('Link copied to clipboard');
-      } else {
-        showToast('Unable to copy link');
-      }
-    });
+    // Open Share & Dynamic QR Dialog from overview header Share button
+    btnOverviewShare?.addEventListener('click', openShareDialog);
+    if (new URLSearchParams(window.location.search).get('share') === '1') {
+      openShareDialog();
+    }
 
     // Print / Export A4 PDF from overview header
     btnOverviewPrint?.addEventListener('click', () => {

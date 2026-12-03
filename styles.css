@@ -3567,6 +3567,173 @@ html[data-mode="preview"] .dossier-page.is-active {
   font-size: 0.76rem;
 }
 
+/* Share & Dynamic QR Dialog */
+.share-dialog {
+  width: min(92vw, 440px);
+}
+
+.share-section {
+  margin-top: 1.15rem;
+}
+
+.share-section--qr {
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.share-section__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.share-action-btn {
+  appearance: none;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-light);
+  border-radius: 10px;
+  padding: 0.78rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.share-action-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.share-action-btn--copy:hover {
+  border-color: rgba(243, 194, 72, 0.55);
+  background: rgba(243, 194, 72, 0.12);
+  color: var(--gold);
+}
+
+.share-action-btn--wa:hover {
+  border-color: rgba(37, 211, 102, 0.55);
+  background: rgba(37, 211, 102, 0.12);
+  color: #6ee79c;
+}
+
+.share-action-btn--ig:hover {
+  border-color: rgba(225, 48, 108, 0.55);
+  background: rgba(225, 48, 108, 0.12);
+  color: #f48fb1;
+}
+
+.share-action-btn__icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-action-btn__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.share-qr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.share-qr-head .share-section__label {
+  margin-bottom: 0;
+}
+
+.share-qr-download {
+  appearance: none;
+  border: 1px solid rgba(243, 194, 72, 0.36);
+  background: rgba(243, 194, 72, 0.08);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.share-qr-download:hover {
+  background: var(--gold);
+  color: #141416;
+}
+
+.share-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.1rem 1rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.share-qr-box {
+  width: 176px;
+  height: 176px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.share-qr-caption {
+  margin-top: 0.72rem;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.share-qr-url {
+  margin-top: 0.32rem;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  word-break: break-all;
+  padding: 0.32rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 .dossier-toast {
   position: fixed;
   bottom: 4.4rem;
@@ -3789,6 +3956,7 @@ html[data-mode="preview"] .dossier-page.is-active {
   .page-preview-pill,
   .dossier-dock,
   .toc-dialog,
+  .share-dialog,
   .dossier-toast,
   .skip-link,
 
