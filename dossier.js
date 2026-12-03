@@ -583,9 +583,9 @@
       openShareDialog();
     }
 
-    // Print / Export A4 PDF from overview header
+    // Direct PDF download feedback from overview header
     btnOverviewPrint?.addEventListener('click', () => {
-      window.print();
+      showToast('Downloading A4 PDF...');
     });
 
     return;
@@ -888,9 +888,9 @@
 
   btnFullscreen?.addEventListener('click', toggleFullscreen);
 
-  // Print / Save A4 PDF
+  // Direct PDF download feedback from dock
   btnPrint?.addEventListener('click', () => {
-    window.print();
+    showToast('Downloading A4 PDF...');
   });
 
   // Keyboard Navigation & Zoom Shortcuts
