@@ -19,6 +19,7 @@
   const btnZoomIn = document.getElementById('btn-zoom-in');
   const btnFullscreen = document.getElementById('btn-fullscreen');
   const btnPrint = document.getElementById('btn-print');
+  const btnDockShare = document.getElementById('btn-dock-share');
   const btnOverviewShare = document.getElementById('btn-overview-share');
   const btnOverviewPrint = document.getElementById('btn-overview-print');
   const btnStartRounds = document.getElementById('btn-start-rounds');
@@ -31,6 +32,8 @@
   const btnShareCopy = document.getElementById('btn-share-copy');
   const btnShareWhatsapp = document.getElementById('btn-share-whatsapp');
   const btnShareInstagram = document.getElementById('btn-share-instagram');
+  const btnShareFacebook = document.getElementById('btn-share-facebook');
+  const btnShareLinkedin = document.getElementById('btn-share-linkedin');
   const btnShareQrDownload = document.getElementById('btn-share-qr-download');
   const shareQrBox = document.getElementById('share-qr-box');
   const shareUrlPreview = document.getElementById('share-url-preview');
@@ -446,6 +449,12 @@
       const msg = `Prof. Dr. S.S. Lal — Digital Dossier\n${url}`;
       btnShareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
+    if (btnShareFacebook) {
+      btnShareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+    }
+    if (btnShareLinkedin) {
+      btnShareLinkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+    }
     if (shareUrlPreview) {
       shareUrlPreview.textContent = url;
     }
@@ -467,11 +476,8 @@
   btnShareCopy?.addEventListener('click', async () => {
     const ok = await copyUrlToClipboard(window.location.href);
     if (ok) {
-      const label = btnShareCopy.querySelector('span:last-child');
-      if (label) {
-        label.textContent = 'Copied!';
-        setTimeout(() => { label.textContent = 'Copy Link'; }, 1800);
-      }
+      btnShareCopy.classList.add('is-copied');
+      setTimeout(() => btnShareCopy.classList.remove('is-copied'), 1500);
       showToast('Link copied to clipboard');
     } else {
       showToast('Unable to copy link');
@@ -845,6 +851,9 @@
     }
   });
 
+  // Share & Dynamic QR Dialog (Preview Mode dock)
+  btnDockShare?.addEventListener('click', openShareDialog);
+
   // Fullscreen Toggle
   async function toggleFullscreen() {
     try {
@@ -867,7 +876,7 @@
 
   // Keyboard Navigation & Zoom Shortcuts
   document.addEventListener('keydown', (event) => {
-    if (tocDialog?.open) return;
+    if (tocDialog?.open || shareDialog?.open) return;
 
     if ((event.metaKey || event.ctrlKey) && !event.altKey) {
       if (event.key === '=' || event.key === '+') {

@@ -498,7 +498,7 @@ html[data-mode="preview"] .dossier-page.is-active {
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 100.5%;
+  height: 96.5%;
   width: auto;
   z-index: 2;
   pointer-events: none;
@@ -3591,68 +3591,68 @@ html[data-mode="preview"] .dossier-page.is-active {
 }
 
 .share-actions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
 }
 
 .share-action-btn {
   appearance: none;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(255, 255, 255, 0.035);
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--ink-light);
-  border-radius: 10px;
-  padding: 0.78rem 0.5rem;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.48rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
+.share-action-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 .share-action-btn:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
   color: #ffffff;
 }
 
-.share-action-btn--copy:hover {
-  border-color: rgba(243, 194, 72, 0.55);
-  background: rgba(243, 194, 72, 0.12);
+.share-action-btn--copy:hover,
+.share-action-btn--copy.is-copied {
+  border-color: rgba(243, 194, 72, 0.6);
+  background: rgba(243, 194, 72, 0.14);
   color: var(--gold);
 }
 
 .share-action-btn--wa:hover {
   border-color: rgba(37, 211, 102, 0.55);
-  background: rgba(37, 211, 102, 0.12);
+  background: rgba(37, 211, 102, 0.14);
   color: #6ee79c;
 }
 
 .share-action-btn--ig:hover {
   border-color: rgba(225, 48, 108, 0.55);
-  background: rgba(225, 48, 108, 0.12);
+  background: rgba(225, 48, 108, 0.14);
   color: #f48fb1;
 }
 
-.share-action-btn__icon {
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.share-action-btn--fb:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(59, 130, 246, 0.14);
+  color: #7db4ff;
 }
 
-.share-action-btn__icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
+.share-action-btn--li:hover {
+  border-color: rgba(14, 165, 233, 0.6);
+  background: rgba(14, 165, 233, 0.14);
+  color: #67d0ff;
 }
 
 .share-qr-head {
@@ -3839,8 +3839,7 @@ html[data-mode="preview"] .dossier-page.is-active {
   #btn-open-preview,
   .page-preview-pill,
   #btn-print,
-  #btn-fullscreen,
-  .dock-zoom+.dock-divider {
+  #btn-fullscreen {
     display: none;
   }
 
@@ -3960,81 +3959,81 @@ html[data-mode="preview"] .dossier-page.is-active {
   .dossier-toast,
   .skip-link,
 
-    .folio-back-btn,
-    .p12-vcard-wrap {
-      display: none !important;
-    }
-
-    .folio-print-only {
-      display: inline !important;
-    }
-
-    .dossier-app {
-      width: 210mm !important;
-      min-height: 0 !important;
-      height: auto !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: none !important;
-      display: block !important;
-    }
-
-    .dossier-stage {
-      display: block !important;
-      width: 210mm !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-
-    .dossier-book {
-      display: block !important;
-      width: 210mm !important;
-      max-width: 210mm !important;
-      height: auto !important;
-      aspect-ratio: auto !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      transform: none !important;
-    }
-
-    .dossier-page {
-      position: relative !important;
-      inset: auto !important;
-      width: 210mm !important;
-      height: 296.8mm !important;
-      max-height: 296.8mm !important;
-      overflow: hidden !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
-      transform: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-      break-after: page !important;
-      page-break-after: always !important;
-    }
-
-    .dossier-page:last-child {
-      break-after: auto !important;
-      page-break-after: auto !important;
-    }
-
-    .cover-stamp,
-    .cover-portrait,
-    .cover-header,
-    .cover-domains li,
-    .cover-tagline,
-    .cover-cta,
-    .cover-cta__arrow .arrow-loop,
-    .cover-cta__arrow .arrow-head {
-      animation: none !important;
-      opacity: 1 !important;
-      stroke-dashoffset: 0 !important;
-    }
-
-    .cover-portrait {
-      transform: translateX(-50.8%) !important;
-    }
+  .folio-back-btn,
+  .p12-vcard-wrap {
+    display: none !important;
   }
+
+  .folio-print-only {
+    display: inline !important;
+  }
+
+  .dossier-app {
+    width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    display: block !important;
+  }
+
+  .dossier-stage {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .dossier-book {
+    display: block !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .dossier-page {
+    position: relative !important;
+    inset: auto !important;
+    width: 210mm !important;
+    height: 296.8mm !important;
+    max-height: 296.8mm !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  .dossier-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .cover-stamp,
+  .cover-portrait,
+  .cover-header,
+  .cover-domains li,
+  .cover-tagline,
+  .cover-cta,
+  .cover-cta__arrow .arrow-loop,
+  .cover-cta__arrow .arrow-head {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .cover-portrait {
+    transform: translateX(-50.8%) !important;
+  }
+}
