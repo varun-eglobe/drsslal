@@ -3896,8 +3896,17 @@ html[data-mode="preview"] .dossier-page.is-active {
 }
 
 @media (max-width: 760px) {
+  .overview-bar__brand {
+    gap: 0.55rem;
+  }
+
+  .overview-bar__logo {
+    height: 1.95rem;
+  }
+
   .overview-bar__brand span {
-    display: none;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
   }
 
   .dossier-book {
